@@ -435,7 +435,7 @@ claude-share button{width:100%}
 <div id="studio" aria-hidden="true"></div>
 <script>
 {
-const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://test.mosquitto.org:8081/mqtt"];
+const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://broker-cn.emqx.io:8084/mqtt"];
 const ICE = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }] };
 const ROOT = "c2altgames/vikings-vs-goblins/1/", CROWD = 6, STALE = 2000;
 const me = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(16).padStart(2, "0")).join("");
@@ -464,12 +464,14 @@ async function open(bytes) {
   } catch {}
 }
 function dial(line) {
-  if (line.ws || !busy()) return;
+  if (line.ws || !busy() || now() < line.next) return;
+  line.pause = Math.min(line.pause * 2, 30000);
+  line.next = now() + line.pause;
   const ws = line.ws = new WebSocket(line.url, "mqtt");
   let held = new Uint8Array(0);
   ws.binaryType = "arraybuffer";
   ws.onopen = () => ws.send(packet(16, [...word("MQTT"), 4, 2, 0, 60, ...word(me)]));
-  ws.onclose = () => { if (line.ws === ws) { line.ws = null; line.up = false; setTimeout(dial, 2000, line); } };
+  ws.onclose = () => { if (line.ws === ws) { line.ws = null; line.up = false; } };
   ws.onmessage = ({ data }) => {
     const all = new Uint8Array(held.length + data.byteLength);
     all.set(held);
@@ -482,7 +484,7 @@ function dial(line) {
       const kind = all[at] >> 4, body = all.subarray(at + k, at + k + size);
       at += k + size;
       if (kind === 2 && !body[1]) ws.send(packet(130, [0, 1, ...word(ROOT + "all"), 0, ...word(ROOT + me), 0]));
-      if (kind === 9) { line.up = true; called = 0; ready(); }
+      if (kind === 9) { line.up = true; line.pause = 1000; called = 0; ready(); }
       if (kind === 3) open(body.slice(2 + body[0] * 256 + body[1]));
     }
     held = all.slice(at);
@@ -492,6 +494,8 @@ function hang(line) {
   const ws = line.ws;
   line.ws = null;
   line.up = false;
+  line.pause = 1000;
+  line.next = 0;
   ws?.close();
 }
 const pal = id => pals.get(id) || pals.set(id, { id, link: null, next: null, heard: 0, last: 0, presence: null, greeted: 0 }).get(id);
@@ -569,7 +573,7 @@ function drop(p) {
 }
 setInterval(() => {
   const t = now(), to = target(), close = paired();
-  if (busy()) rested = t;
+  if (busy()) { rested = t; lines.forEach(dial); }
   else if (t - rested > 15000) { lines.forEach(hang); [...pals.values()].forEach(drop); return; }
   for (const p of [...pals.values()]) {
     if (p.next && t - p.next.born > 8000) cut(p, p.next);
@@ -587,7 +591,6 @@ const room = {
   onPeers(fn) { tell = fn; },
   async presence(p) {
     mine = p;
-    if (busy()) lines.forEach(dial);
     speak();
   },
   peers,
@@ -595,7 +598,7 @@ const room = {
 };
 if (!window.claude && window.RTCPeerConnection && key) window.claude = {
   async use() {
-    if (!lines.length) lines.push(...BROKERS.map(url => ({ url, ws: null, up: false })));
+    if (!lines.length) lines.push(...BROKERS.map(url => ({ url, ws: null, up: false, pause: 1000, next: 0 })));
     mine ||= { g: { m: "open" } };
     lines.forEach(dial);
     try { if (!room.connected()) await new Promise((done, fail) => { ready = done; setTimeout(fail, 10000); }); }
