@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vikings vs Goblins">
 <meta name="theme-color" content="#151515">
 <meta name="robots" content="noindex">
@@ -292,19 +291,19 @@ claude-share button{width:100%}
 @media(min-width:640px),(max-height:480px){#call{top:max(22%,6rem)}#call.camp{top:calc(var(--ust) + 14px)}#call:not(:has(.on)) #campN:not(.soon){position:fixed;left:16px;top:var(--under)}}
 @media(min-width:640px) and (orientation:landscape),(max-height:480px) and (orientation:landscape){#boss{top:12px;max-width:min(26rem,100vw - 26.5rem - 32px)}#boss div{margin-top:4px}}
 @media(max-height:480px) and (max-width:740px) and (orientation:landscape){#boss{inset:12px 148px auto 14.25rem;max-width:none}#call.camp{inset:calc(var(--ust) + 14px) 148px auto 13.25rem}.camp :is(#say,#campN.soon){font-size:min(var(--l),(100vw - 22.5rem)/14)}.camp :is(#say,#campN.soon).long{font-size:min(var(--m),(100vw - 22.5rem)/18)}}
-@media(max-height:700px){.lot{--pic:1.75rem}#paused,#settings,#end{gap:14px}.list{gap:5px;padding:10px 14px}.list svg{width:1.5rem;height:1.5rem}}
-@media(max-width:639px) and (orientation:portrait){#paused,#settings,#end{justify-content:flex-start;padding-top:var(--line);gap:clamp(12px,(100vh - var(--ust))*.125 - 70px,24px)}#paused .acts,#settings .acts,#end .acts{margin-top:auto}#pages .list{gap:clamp(4px,(100vh - var(--ust))*.084 - 51px,12px)}}
-@media(max-width:639px) and (max-height:912px) and (orientation:portrait){#paused,#settings,#end{--tall:3.25rem}#pages .list{gap:clamp(4px,(100vh - var(--ust))*.084 - 54px,12px)}#settings #keymap{gap:4px}#end{padding-top:calc(var(--ust) + 32px)}}
+@media(max-height:660px){.lot{--pic:1.75rem}#paused,#settings,#end{gap:14px}.list{gap:5px;padding:10px 14px}.list svg{width:1.5rem;height:1.5rem}}
+@media(max-width:639px) and (orientation:portrait){#paused,#settings,#end{justify-content:flex-start;padding-top:var(--line);gap:clamp(12px,12.5dvh - 70px,24px)}#paused .acts,#settings .acts,#end .acts{margin-top:auto}#pages .list{gap:clamp(4px,8.4dvh - 51px,12px)}}
+@media(max-width:639px) and (max-height:860px) and (orientation:portrait){#paused,#settings,#end{--tall:3.25rem}#pages .list{gap:clamp(4px,8.4dvh - 54px,12px)}#settings #keymap{gap:4px}#end{padding-top:calc(var(--ust) + 32px)}}
 @media(max-width:639px) and (max-height:700px) and (orientation:portrait){:root{--line:calc(var(--ust) + 64px);--tall:3.25rem}#book{--tab:2.5rem}#boss{top:calc(var(--ust) + 72px)}}
 @media(max-width:399px){#sheets button{flex-basis:3.25rem}}
 @media(max-height:600px) and (orientation:portrait){:root{--head:var(--l);--tall:3rem}#settings .dial{height:2rem}}
 @media(max-height:700px) and (orientation:portrait){#settings{--low:2.35rem;--gap:9px}}
 @media(max-height:700px) and (max-width:350px) and (orientation:portrait){#goldN{font-size:var(--s)}}
-@media(max-height:667px){#pick{gap:18px}.big{font-size:min(var(--l),(100vw - 28px)/var(--n))!important}}
+@media(max-height:600px){#pick{gap:18px}.big{font-size:min(var(--l),(100vw - 28px)/var(--n))!important}}
 @media(max-height:480px){:root{--head:var(--l);--col:46rem}#settings{--low:2.2rem;--gap:6px}#settings .list{grid-template-columns:1fr 1fr;gap:6px 24px}#settings li:nth-child(2){border:0;padding:0}#settings #tongues{--in:4;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#tongues .flag{width:1.5rem;height:1rem}#settings #keymap{grid:repeat(5,auto)/auto-flow 1fr;gap:4px 24px}:is(#keymap,#tongues) button{min-height:2rem}#pages .list{grid:repeat(5,auto)/auto-flow minmax(0,1fr);gap:4px 24px}#pick{padding-inline:12px}#cards{gap:12px}}
 @media(max-height:480px) and (orientation:landscape),(min-width:640px) and (max-width:1099px){#hud:has(~:is(#paused,#settings):not([hidden]))>div{visibility:hidden}}
 @media(min-width:640px) and (max-width:1099px){#call.camp{inset:calc(var(--ust) + 14px) 148px auto 14.25rem}}
-@media(min-width:360px) and (max-height:853px),(min-width:640px) and (max-height:800px){#settings li:has(.dial){flex-wrap:nowrap}#settings .dial{flex:1}#settings li:has(.dial) em{order:1;min-width:3.4em;margin:0;text-align:right}}
+@media(min-width:360px) and (max-height:760px),(min-width:640px) and (max-height:800px){#settings li:has(.dial){flex-wrap:nowrap}#settings .dial{flex:1}#settings li:has(.dial) em{order:1;min-width:3.4em;margin:0;text-align:right}}
 @media(max-height:400px) and (hover:hover){#settings{--low:1.8rem;--gap:4px;--tall:2.75rem;justify-content:flex-end}#settings #options{row-gap:4px;padding-block:6px}#settings .modes button{min-height:1.75rem}#settings .dial{height:1.5rem}}
 @media(max-height:480px) and (orientation:landscape){#pick{gap:10px}#road{padding-top:1.1rem}#pick .big{font-size:min(var(--l),2.9vw,(100vw - 21.5rem)/var(--all))!important}#pickT .wait{font-size:min(var(--m),(100vw - 21.5rem)/(var(--n) + 2))}#settings{--used:17rem}:is(#paused,#end){--side:max(24px,50vw - 23rem);--from:calc(var(--side) + 14px);--tabs:6rem;--used:16.5rem;display:grid;grid-template-columns:minmax(0,1fr);place-content:center;justify-items:center;gap:12px;padding-block:12px}#paused.duo{--tabs:12.75rem;--used:23.5rem}#end{--tabs:9.25rem;--used:14.5rem}#end.duo{--tabs:15.75rem;--used:21rem}:is(#paused,#end)>div{grid-area:1/1}:is(#paused,#end)>.acts{grid-row:2}:is(#paused,#end)>div:first-child{place-self:start stretch;height:3rem;padding:0 max(0px,7.75rem - var(--side)) 4px calc(var(--from) + var(--tabs) + 6px - var(--side));display:flex;flex-direction:column;align-items:center;justify-content:center}#end>div:first-child{padding-right:0}:is(#paused,#end) h2{margin:0;line-height:1.2}#end h2{font-size:min(1.35rem,(100vw - var(--used))/max(13,var(--n,13)))!important}#record.big{margin:0;line-height:1.2;font-size:min(.95rem,(100vw - var(--used))/var(--n))!important}#whose{font-size:.6rem;line-height:1.2}#book{--tab:2.625rem}#sheets{gap:6px;padding-left:calc(var(--from) - var(--side))}#sheets button{flex-basis:2.75rem}#sheets button:not(.mate)+.mate{margin-left:8px}#book .relics{grid:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
 @media(max-height:340px) and (orientation:landscape){#pages .list{padding-block:6px;row-gap:2px}}
@@ -319,7 +318,7 @@ claude-share button{width:100%}
 @media(max-width:639px) and (max-height:700px) and (orientation:portrait){#settings #keymap,#settings #tongues{gap:4px}:is(#keymap,#tongues) button{min-height:2.25rem}}
 @media(min-width:640px) and (min-height:661px){#paused,#settings,#end{gap:max(24px,1.4rem)}}
 @media(min-width:640px) and (min-height:481px) and (max-height:560px){:is(#paused,#settings){padding-block:12px}#pages .list{gap:3px}#book{--tab:2.25rem}}
-@media(max-height:667px) and (max-width:639px) and (orientation:portrait){.card{min-height:5.2rem}#cards{gap:16px}#pick{gap:14px}#pickT{margin-bottom:6px}}
+@media(max-height:600px) and (max-width:639px) and (orientation:portrait){.card{min-height:5.2rem}#cards{gap:16px}#pick{gap:14px}#pickT{margin-bottom:6px}}
 @media(max-width:389px){.gain{font-size:1.25rem}.info small{word-spacing:-.35em}}
 @media(max-height:340px){:root{--tall:3rem}#pick{gap:4px;padding-block:26px 6px}.art{height:3.9rem}.art svg{width:2.5rem;height:2.5rem}#road{padding:0 0 4px}#road i svg{inset:-35%}#settings{gap:8px;padding-block:8px}#settings .list{padding-block:8px;row-gap:4px}#settings #keymap button{min-width:4.5rem;min-height:1.6rem}#ware,#exit{width:14.5rem;padding:8px 10px;gap:5px}#ware>span{font-size:.62rem;line-height:1.35}#ware i{margin-top:0;line-height:1.2}#exit b{font-size:.8125rem}:is(#ware,#exit) b{padding-bottom:18px;line-height:1.3}:is(#ware,#exit) b::before{bottom:7px}:is(#ware,#exit) b::after{bottom:2px}:is(#ware,#exit) button{min-height:2.25rem;font-size:var(--s)}#hud{line-height:1.35}#gold{margin-top:4px}}
 @media(max-height:300px){.art{height:3.5rem}#settings #keymap{row-gap:2px}#settings #keymap button{min-height:1.45rem}}
@@ -329,10 +328,10 @@ claude-share button{width:100%}
 @keyframes dots{0%{clip-path:inset(-6px 100% -6px -6px)}25%{clip-path:inset(-6px 66.7% -6px -6px)}50%{clip-path:inset(-6px 33.3% -6px -6px)}75%{clip-path:inset(-6px)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
-<style>:root{--ust:env(safe-area-inset-top)}#clock{display:none}@media (display-mode:standalone),(display-mode:fullscreen){:root{--ust:calc(env(safe-area-inset-top) + min(11px,env(safe-area-inset-top)));min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}html:root,:root body{overflow:visible}#clock{display:block;position:fixed;inset:0 0 auto;height:clamp(0px,11px - env(safe-area-inset-top),11px);z-index:2147483647;pointer-events:none;background-color:#151515;-webkit-background-clip:text;background-clip:text}}</style>
+<style>:root{--ust:env(safe-area-inset-top)}#clock,#dusk{display:none}@supports(-webkit-touch-callout:none){@media (display-mode:standalone),(display-mode:fullscreen){:root{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}html:root,:root body{overflow:visible}#clock{display:block;position:fixed;inset:0 0 auto;height:11px;z-index:2147483647;pointer-events:none;background-color:#151515;-webkit-background-clip:text;background-clip:text}@media(min-height:481px){:root{--ust:clamp(-6px,env(safe-area-inset-top)*99 - 6px,env(safe-area-inset-top) + 11px)}#dusk{display:block;position:absolute;inset:0 0 auto;height:130px;pointer-events:none;background:linear-gradient(#151515,#151515d8 18%,#1515158c 45%,#15151540 72%,#15151500)}#dusk:has(~#hud:not([hidden])){-webkit-mask:radial-gradient(circle .82rem at calc(16px + .65rem) calc(var(--ust) + 20px + 2.25rem),#0000 97%,#000)}}}}</style>
 </head>
 <body><div id="clock" aria-hidden="true"></div>
-<canvas id="c" aria-label="Vikings vs Goblins"></canvas>
+<canvas id="c" aria-label="Vikings vs Goblins"></canvas><div id="dusk" aria-hidden="true"></div>
 <svg id="caps" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <div id="hud" class="o" hidden><div><div id="wave"></div><div id="gold" data-name="gold"><i id="coin"></i><span id="goldN">0</span></div></div></div>
 <div id="boss" hidden><p id="bossN" class="o"></p><div role="progressbar" aria-labelledby="bossN"><s id="bossCut"></s><i id="bossBar"></i></div></div>
