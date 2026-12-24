@@ -188,7 +188,19 @@ body:has(:is(#paused,#settings):not([hidden])) #campN{visibility:hidden}
 #base{width:112px;height:112px;margin:-56px;border:3px solid #fff8;background:#0003}
 #knob{width:48px;height:48px;margin:-24px;background:#fffc;border:3px solid #111}
 .panel{position:absolute;inset:0;padding:calc(var(--ust) + 24px) 24px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:#15151580}
-h1{margin:36px 0 0;font-size:var(--xl);font-weight:400}
+h1{--big:min(3.1rem,(100vw - 40px)/7.2);--a:max(3px,calc(var(--big)*.085));margin:44px 0 0;font-size:var(--big);font-weight:400;line-height:1}
+h1 span{display:flex;justify-content:center;color:#ffc27a}
+h1 span:last-child{color:#7bdc55}
+h1 i{margin:.3em 0;display:block;font-style:normal;font-size:.5em}
+h1 svg{width:.88em;height:.88em;margin:.03em .06em 0;overflow:visible}
+#menu{background:#15151540}
+#best{display:flex;align-items:center;justify-content:center;gap:8px}
+#note:empty{display:none}
+#best svg{width:1.7rem;height:1.7rem}
+#menu .acts button:has(>svg){display:flex;align-items:center;justify-content:center;gap:.7rem}
+#menu .acts button>svg{flex:none;width:1.6rem;height:1.6rem}
+#menu .acts svg+svg{margin-left:-.5rem}
+#menu .acts svg~span{font-size:min(1em,(100cqw - 5.4rem)/var(--n))}
 h2{margin:0;font-size:var(--xl);font-weight:400}
 .acts{width:100%;max-width:var(--col);display:flex;flex-direction:column;gap:var(--gap)}
 button{position:relative;min-height:var(--tall);border:3px solid #fff;border-radius:10px;outline:2px solid #111;background:#c4c3be;color:#111;font:inherit;font-size:var(--m);box-shadow:var(--drop);touch-action:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,2.2,.4,1),box-shadow .12s,filter .15s}
@@ -248,14 +260,14 @@ body:not(.own) #mouse,#mouse.idle{visibility:hidden}
 :is(#paused,#settings):not([hidden])~#pick{visibility:hidden}
 p{margin:0}
 p,#tip,#say{text-wrap:balance}
-#note{overflow-wrap:anywhere;white-space:pre-line}
+#note{overflow-wrap:anywhere}
 #end :is(h2:not(.big),#endL li){animation:drop .4s cubic-bezier(.2,1.5,.4,1) var(--wait) backwards}
 #record{margin-top:var(--gap)}
 #record.big{font-size:min(1.25rem,(100vw - 48px)/var(--n))!important}
 claude-share{display:block}
 claude-share button{width:100%}
 [hidden],.off,claude-share:not([hidden]):not(.off)+#copy{display:none!important}
-@media(max-height:480px){.panel{padding-block:16px}h1{margin:0;font-size:var(--l)}.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acts p{grid-column:1/-1;justify-self:center}#carry{grid-column:1/-1}}
+@media(max-height:480px){.panel{padding-block:16px}h1{--big:1.9rem;margin:0}.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acts p{grid-column:1/-1;justify-self:center}#carry{grid-column:1/-1}}
 #pick{justify-content:center;gap:26px;background:none}
 #pickT{margin:0 0 10px;font-size:var(--m);display:grid;place-content:center}
 #pickN:not(:empty){margin-bottom:10px}
@@ -349,20 +361,38 @@ claude-share button{width:100%}
 @media(max-width:389px){.gain{font-size:1.25rem}.info small{word-spacing:-.35em}}
 @media(max-height:340px){:root{--tall:3rem}#pick{gap:4px;padding-block:26px 6px}.art{height:3.9rem}.art svg{width:2.5rem;height:2.5rem}#road{padding:0 0 4px}#road i svg{inset:-35%}#settings{gap:8px;padding-block:8px}#settings .list{padding-block:8px;row-gap:4px}#settings #keymap button{min-width:4.5rem;min-height:1.6rem}#ware,#exit{width:14.5rem;padding:8px 10px;gap:5px}#ware>span{font-size:.62rem;line-height:1.35}#ware i{margin-top:0;line-height:1.2}#exit b{font-size:.8125rem}:is(#ware,#exit) b{padding-bottom:18px;line-height:1.3}:is(#ware,#exit) b::before{bottom:7px}:is(#ware,#exit) b::after{bottom:2px}:is(#ware,#exit) button{min-height:2.25rem;font-size:var(--s)}#hud{line-height:1.35}#gold{margin-top:4px}}
 @media(max-height:300px){.art{height:3.5rem}#settings #keymap{--cap:1rem;row-gap:2px}#settings #keymap button{min-height:1.45rem}}
+@media(min-width:640px) and (min-height:481px){h1{--big:3.3rem;margin-top:16px}}
 @media(min-width:1280px) and (min-height:900px){:root{--s:.875rem}}
 .wait{white-space:nowrap;font-size:min(var(--m),(100vw - 48px)/(var(--n) + 2))}
 .wait::after{content:"...";position:absolute;letter-spacing:-.5em;animation:dots 1.6s step-end infinite}
 @keyframes dots{0%{clip-path:inset(-6px 100% -6px -6px)}25%{clip-path:inset(-6px 66.7% -6px -6px)}50%{clip-path:inset(-6px 33.3% -6px -6px)}75%{clip-path:inset(-6px)}}
-#studio{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#151515;transition:opacity .3s}
-#studio.gone{opacity:0}
-#studio div{position:relative;isolation:isolate;line-height:1;text-align:center;animation:jolt .34s .96s}
-#studio b{position:relative;display:block;font-weight:400;font-size:min(6rem,13vw)}
-#studio s{display:inline-block;text-decoration:none;animation:pop .42s cubic-bezier(.2,1.6,.4,1) calc(.15s + var(--i)*60ms) backwards}
-#studio s:nth-child(2){color:var(--go)}
-#studio span{display:block;margin:.5em -.4em 0 0;font-size:min(2.5rem,5.4vw);letter-spacing:.4em;color:var(--soft);animation:drop .4s cubic-bezier(.2,1.5,.4,1) .55s backwards}
-#studio i{position:absolute;z-index:-1;left:calc(100% - .7em);top:-.2em;width:1.5em;animation:dart .18s cubic-bezier(.4,0,1,1) .78s backwards}
-@keyframes dart{from{transform:translateX(100vw)}}
-@keyframes jolt{20%{transform:translateX(-14px) rotate(-1.6deg)}50%{transform:translateX(7px) rotate(.8deg)}75%{transform:translateX(-3px)}}
+@property --hole{syntax:"<length>";inherits:false;initial-value:0px}
+#studio{--hole:-9vmax;--hit:1.05s;position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#151515;transition:--hole .6s cubic-bezier(.5,0,.8,.6)}
+#studio.gone{--hole:75vmax;-webkit-mask:radial-gradient(circle,#0000 var(--hole),#000 calc(var(--hole) + 9vmax));mask:radial-gradient(circle,#0000 var(--hole),#000 calc(var(--hole) + 9vmax))}
+#studio div{position:relative;line-height:1;text-align:center;animation:jolt .42s var(--hit);transition:opacity .18s,scale .25s}
+#studio.gone div{opacity:0;scale:1.25}
+#studio b{display:block;font-weight:400;font-size:min(6rem,13vw)}
+#studio s{position:relative;isolation:isolate;display:inline-block;text-decoration:none;animation:pop .4s cubic-bezier(.2,1.6,.4,1) calc(.12s + var(--i)*55ms) backwards,hop .4s calc(var(--hit) + (5 - var(--i))*38ms)}
+#studio b s:nth-child(2){color:var(--go);animation-name:pop,hop,glow;animation-duration:.4s,.4s,.12s;animation-delay:.175s,calc(var(--hit) + .15s),calc(var(--hit) + .2s);animation-fill-mode:backwards}
+#studio b s:last-child{transform-origin:50% 100%;animation:pop .4s cubic-bezier(.2,1.6,.4,1) .34s backwards,struck .6s var(--hit) both}
+#studio b i{position:absolute;z-index:-1;left:.3em;top:-.2em;width:1.5em;transform-origin:14% 50%;animation:dart .13s linear calc(var(--hit) - .13s) backwards,quiver .75s var(--hit)}
+#studio b i::after{content:"";position:absolute;left:92%;top:46%;width:4em;height:.1em;transform-origin:0 50%;background:linear-gradient(90deg,#fffa,#fff0);opacity:0;animation:trail .26s calc(var(--hit) - .13s)}
+#studio u{position:absolute;left:.72em;top:.5em;width:var(--s);height:var(--s);background:var(--c);opacity:0;animation:toss var(--t) var(--hit) cubic-bezier(.1,.7,.4,1),heave var(--t) var(--hit)}
+#studio em{position:absolute;left:.72em;top:.54em;width:0;height:0;opacity:0;animation:burst .17s var(--hit)}
+#studio em::before{content:"";position:absolute;inset:-.75em;background:#fff6c9;clip-path:polygon(50% 0,58% 36%,85% 15%,64% 42%,100% 50%,64% 58%,85% 85%,58% 64%,50% 100%,42% 64%,15% 85%,36% 58%,0 50%,36% 42%,15% 15%,42% 36%)}
+#studio p{margin:.55em -.4em 0 0;font-size:min(2.5rem,5.4vw);letter-spacing:.4em;color:var(--soft)}
+#studio p s{animation:land .42s cubic-bezier(.3,1.7,.5,1) calc(var(--hit) + .16s + var(--i)*45ms) backwards}
+@keyframes hop{35%{translate:-.04em -.24em;rotate:-5deg}70%{translate:0 .05em;rotate:1deg}}
+@keyframes glow{from{color:#fff}}
+@keyframes struck{12%{translate:-.2em -.04em;rotate:-15deg}40%{translate:.02em 0;rotate:3deg}68%{translate:-.05em 0;rotate:-6deg}to{translate:-.03em 0;rotate:-4deg}}
+@keyframes dart{from{translate:56vw;visibility:hidden}}
+@keyframes quiver{8%{rotate:11deg}22%{rotate:-9deg}38%{rotate:6deg}54%{rotate:-4deg}70%{rotate:2.5deg}86%{rotate:-1deg}}
+@keyframes trail{from,50%{opacity:1}to{opacity:0;scale:0 1}}
+@keyframes toss{from{opacity:1}75%{opacity:1}to{translate:var(--x) 0;rotate:var(--r);opacity:0}}
+@keyframes heave{40%{transform:translateY(var(--y));animation-timing-function:cubic-bezier(.5,0,.9,.6)}to{transform:translateY(calc(var(--y)*-.2 + 1.1em))}from{animation-timing-function:cubic-bezier(.1,.6,.4,1)}}
+@keyframes burst{from{scale:.35;rotate:12deg;opacity:1}to{scale:1.25;rotate:0deg;opacity:0}}
+@keyframes land{from{opacity:0;translate:0 -1.3em;scale:1 1.5}}
+@keyframes jolt{12%{transform:translate(-20px,4px) rotate(-1.6deg) scale(1.05)}34%{transform:translate(11px,-3px) rotate(.9deg) scale(1.01)}58%{transform:translate(-6px,1px) rotate(-.4deg)}80%{transform:translateX(2px)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 <style>:root{--ust:env(safe-area-inset-top)}#clock{display:none}@supports(-webkit-touch-callout:none){@media (display-mode:standalone),(display-mode:fullscreen){:root{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}html:root,:root body{overflow:visible}#clock{display:block;position:fixed;inset:0 0 auto;height:11px;z-index:2147483647;pointer-events:none;background-color:#151515;-webkit-background-clip:text;background-clip:text}@media(min-height:481px){:root{--ust:clamp(-6px,env(safe-area-inset-top)*99 - 6px,env(safe-area-inset-top) + 11px)}}}}</style>
@@ -378,8 +408,9 @@ claude-share button{width:100%}
 <div id="exit" class="box o" hidden><b data-word="leave"></b><div><button id="campNo"><span data-word="no"></span></button><button id="campYes" class="go now"><span data-word="yes"></span></button></div></div>
 <div id="base" class="stick"></div><div id="knob" class="stick"></div>
 <section id="menu" class="panel">
-<h1 class="o">Vikings<br>vs<br>Goblins</h1>
+<h1 id="logo" class="o" aria-label="Vikings vs Goblins"></h1>
 <div class="acts">
+<p id="best" class="o" hidden></p>
 <p id="note" class="o"></p>
 <button id="carry" class="go" data-on="main" hidden><span id="carryT"></span></button>
 <button id="solo" class="go" data-on="main" disabled><span data-word="solo"></span></button>
@@ -1190,8 +1221,10 @@ function tab(name, text) {
   $("carry").hidden = !saved;
   $("solo").classList.toggle("go", !saved);
   if (saved) sized($("carryT"), `${words.resume} - ${word("wave", saved.wave)}`);
-  const was = g && name !== "seek" && records(name === "main" ? "solo" : "duo"), hint = words[NOTE[name]], mark = was?.best && `${words.best}: ${laurel(was)}`;
-  put("note", text || (mark ? name === "main" ? mark : `${mark}\n\n${hint}` : hint));
+  const was = g && name !== "seek" && records(name === "main" ? "solo" : "duo"), mark = !text && !!was?.best;
+  hide("best", !mark);
+  if (mark) $("best").innerHTML = picture(CROWN) + `<span>${words.best}: ${laurel(was)}</span>`;
+  put("note", text || (mark && name === "main" ? "" : words[NOTE[name]]));
   $("note").style.setProperty("--n", breadth($("note").textContent));
   $("note").classList.toggle("wait", name === "seek");
 }
@@ -1934,7 +1967,7 @@ function finish() {
   if (won) { cheer($("endT"), words.win); party(); }
   else { plain($("endT")); head("endT", `- ${word("wave", `${reached}/${last}`)} -`); }
   const feats = [[GOBLIN, words.killed], [ICON[0], words.dealt], [HEART, words.saves]].map(([icon, name], k) => [icon, name, [g.tally(k, 0), g.tally(k, 1)]]), wide = 1 + Math.max(2, ...feats.flatMap(([, , both]) => both.map(n => `${n}`.length)));
-  rows($("endL"), (g.paired() ? `<li class="duel" style="--w:${wide}">${`<em><svg viewBox="38 38 30 30">${FACE}</svg></em>`.repeat(2)}</li>` + feats.map(([icon, name, both]) => `<li class="duel">${picture(icon)}<span>${name}</span>${both.map((n, i) => `<em${n < both[1 - i] ? ' class="less"' : ""}>${`${n}`.padStart(wide, "\u00a0")}</em>`).join("")}</li>`).join("") : "") + [
+  rows($("endL"), (g.paired() ? `<li class="duel" style="--w:${wide}">${`<em>${mug("inherit")}</em>`.repeat(2)}</li>` + feats.map(([icon, name, both]) => `<li class="duel">${picture(icon)}<span>${name}</span>${both.map((n, i) => `<em${n < both[1 - i] ? ' class="less"' : ""}>${`${n}`.padStart(wide, "\u00a0")}</em>`).join("")}</li>`).join("") : "") + [
     [SKULL, won ? words.beaten : words.slain, words.foe[won ? 4 : g.slain()]], ...g.paired() ? [] : [[GOBLIN, words.killed, g.kills()]], [CLOCK, words.time, clock(secs)], [COIN, words.earned, g.earned()],
     ...prior.best ? [[CROWN, record ? words.old : words.best, laurel(prior)]] : []
   ].map(([icon, name, value]) => `<li>${picture(icon)}<span>${name}</span><em>${value}</em></li>`).join(""));
@@ -2369,14 +2402,23 @@ function pads(now) {
     if (reachable(b)) b.click();
   }
 }
+const mug = color => `<svg viewBox="38 38 30 30" aria-hidden="true" style="color:${color}">${FACE}</svg>`;
+$("logo").innerHTML = `<span>Vikings</span><i>vs</i><span>G${mug("#5cc23c")}blins</span>`;
+$("solo").insertAdjacentHTML("afterbegin", mug(SKINS[0]));
+$("multi").insertAdjacentHTML("afterbegin", mug(SKINS[0]) + mug(SKINS[1]));
 const studio = $("studio");
-studio.innerHTML = `<div><b class="o">${[..."c2alt"].map((c, i) => `<s style="--i:${i}">${c}</s>`).join("")}<i>${picture(arrow("rotate(-90 32 32)"))}</i></b><span class="o">Games</span></div>`;
+const splinters = Array.from({ length: 16 }, (_, i) => {
+  const turn = -1.9 + i / 15 * 3.4, far = 1 + Math.random() * 1.7;
+  return `<u style="--x:${(Math.cos(turn) * far).toFixed(2)}em;--y:${(-.35 - Math.random() * 1.1).toFixed(2)}em;--r:${Math.round(Math.random() * 900 - 450)}deg;--s:${(.07 + Math.random() * .1).toFixed(2)}em;--t:${(.5 + Math.random() * .35).toFixed(2)}s;--c:${["#fff", "#ffc27a", "#c98b4e", "#fff6c9"][i % 4]}"></u>`;
+}).join("");
+const spelled = (text, end = "") => [...text].map((c, i) => `<s style="--i:${i}">${c}${i === text.length - 1 ? end : ""}</s>`).join("");
+studio.innerHTML = `<div><b class="o">${spelled("c2alt", `<i>${picture(arrow("rotate(-90 32 32)"))}</i>${splinters}<em></em>`)}</b><p class="o">${spelled("Games")}</p></div>`;
 function unveil() {
   studio.classList.add("gone");
-  setTimeout(() => studio.remove(), 300);
+  setTimeout(() => studio.remove(), 600);
 }
 studio.onpointerdown = unveil;
-setTimeout(unveil, 2500);
+setTimeout(unveil, 2700);
 const moods = new Map(), calm = matchMedia("(prefers-reduced-motion:reduce)");
 const mood = b => moods.get(b) || moods.set(b, { keen: 0, press: 0, speed: 0, said: "", parts: [] }).get(b);
 const keen = b => b.classList.contains("press") || (using === "pad" ? b === document.activeElement : document.body.classList.contains("tab") && b.matches(":focus-visible") || using === "keys" && b.matches(":hover"));
