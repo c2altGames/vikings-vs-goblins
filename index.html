@@ -216,9 +216,10 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 #pin i.next{border-color:var(--go)}
 #digits{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;opacity:0;font-size:2.4rem;-webkit-user-select:text;user-select:text}
 #clip{position:absolute;top:calc(100% + 16px);left:calc(50% - 1.375rem);width:2.75rem;height:2.75rem;min-height:0;padding:0;display:grid;place-items:center;background:var(--pane);box-shadow:none}
-#saved{display:flex;gap:8px}
-#carry{flex:1}
-#wipe{flex:0 0 3.25rem;padding:0;display:grid;place-items:center;background:var(--pane)}
+#saved{display:flex;border:3px solid #fff;border-radius:10px;outline:2px solid #111;background:#fff;box-shadow:var(--drop);transition:transform .2s cubic-bezier(.2,2.2,.4,1),box-shadow .12s,filter .15s}
+#saved button{--dip:0px;--sink:0;min-height:calc(var(--tall) - 6px);border:0;outline:0;box-shadow:none!important;transform:none!important}
+#saved #carry{flex:1;border-radius:7px 0 0 7px}
+#saved #wipe{flex:0 0 3.25rem;padding:0;display:grid;place-items:center;border-left:3px solid #fff;border-radius:0 7px 7px 0;background:var(--pane)}
 :is(#clip,#wipe) svg:not(.key){display:block;width:1.625rem;height:1.625rem}
 #menu:has(#room:not(.off)) h1,:is(.met,.hunt) :is(#clip,claude-share,#copy),#menu:not(.past) #bot,#menu:not(.met) #set,#menu:not(.hunt) #hunt{display:none!important}
 #hunt{margin:0}
@@ -240,7 +241,8 @@ button:is(#pause,#gear,#talk){--dip:2px;--sink:.16}
 s{position:relative;text-decoration:none}
 button.press:not(.card){filter:brightness(.78)!important;transition-duration:.06s}
 :is(.acts,.box) .press{transform:translateY(3px)!important;box-shadow:0 0 0 2px #111!important}
-.grip button:not(.press){filter:brightness(.6) saturate(.8);transform:scale(.98)}
+.grip button:not(.press),.grip #saved:not(:has(.press)){filter:brightness(.6) saturate(.8);transform:scale(.98)}
+.grip #saved:not(:has(.press)) button{filter:none!important}
 @media (hover:hover){
 body:not(.pad) button:not(.card,:disabled):hover{transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111;filter:brightness(1.12)}
 body:not(.pad) .modes button:not(:disabled):hover{transform:scale(1.06);box-shadow:none;filter:brightness(1.4)}
@@ -248,14 +250,20 @@ body:not(.pad) #sheets :hover svg{transform:scale(1.2)}
 body:not(.pad) #sheets :hover .glyph{opacity:1}
 body:not(.pad) :is(.flip,.row,#keymap button,#tongues button):hover{transform:none;box-shadow:none;filter:brightness(1.4)}
 body:not(.pad) :is(#pause,#gear,#talk):hover{transform:none;background:var(--rule)}
-body:not(.pad) :is(.acts,.modes):has(button:not(:disabled):hover) button:not(:hover){filter:brightness(.6) saturate(.8);transform:scale(.98)}
+body:not(.pad) #saved:has(:hover){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111}
+body:not(.pad) :is(.acts,.modes):has(button:not(:disabled):hover) button:not(:hover),body:not(.pad) .acts:has(button:not(:disabled):hover) #saved:not(:hover){filter:brightness(.6) saturate(.8);transform:scale(.98)}
+body:not(.pad) #saved:not(:hover) button{filter:none!important}
 }
-.tab button:focus-visible{outline:4px solid #7cc8ff}
+.tab button:focus-visible,.tab #saved :focus-visible{outline:4px solid #7cc8ff;z-index:1}
 .pad button:not(.card):focus{transform:translateY(3px) scale(1.04);filter:brightness(1.12);outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
 .pad .modes button:focus{transform:scale(1.06);box-shadow:none;filter:brightness(1.4)}
 .pad :is(.flip,.row,#keymap button,#tongues button):focus{transform:none;filter:brightness(1.4);outline:3px solid var(--gold);outline-offset:2px;border-radius:8px;box-shadow:none}
 .pad :is(#pause,#gear,#talk):focus{transform:none;background:var(--rule)}
-.pad :is(.acts,.modes):has(button:focus) button:not(:focus){filter:brightness(.6) saturate(.8);transform:scale(.98)}
+.pad #saved:has(:focus){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
+.pad #saved :focus{outline:3px solid var(--gold);outline-offset:0;z-index:1}
+.pad :is(.acts,.modes):has(button:focus) button:not(:focus),.pad .acts:has(button:focus) #saved:not(:has(:focus)){filter:brightness(.6) saturate(.8);transform:scale(.98)}
+.pad #saved:not(:has(:focus)) button{filter:none!important}
+#menu #saved:has(.press){transform:translateY(6px) scale(.93);box-shadow:0 0 0 2px #111;transition-duration:.06s}
 .pad .dial:focus::-webkit-slider-runnable-track{border-color:var(--gold);box-shadow:0 0 16px 3px #ffd24a77}
 .pad .dial:focus::-moz-range-track{border-color:var(--gold);box-shadow:0 0 16px 3px #ffd24a77}
 button:disabled{opacity:.55;cursor:default}
