@@ -201,9 +201,10 @@ h1 svg+svg+svg{width:calc(var(--dot)*57);margin:0;color:#7bdc55}
 h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 @keyframes blink{2.25%{transform:scaleY(.1)}4.5%,to{transform:none}}
 #menu{background:#15151540}
-#isle{position:absolute;top:calc(env(safe-area-inset-top) - 11px);left:50%}
-#isle i{position:absolute;left:calc(var(--x)*1px - 32px);top:-23px;rotate:var(--r);transform-origin:32px 23px}
-#isle svg{display:block;width:64px;height:64px;overflow:visible;transform-origin:32px 23px}
+#isle{position:absolute;inset:0;padding-top:env(safe-area-inset-top);pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 5px);mask:linear-gradient(#0000,#000 5px)}
+#isle b{position:relative;display:block;height:0}
+#isle i{position:absolute;left:calc(50% + var(--x)*1px - 40px);top:-39px;rotate:var(--r);transform-origin:40px 28px}
+#isle svg{display:block;width:80px;height:80px;overflow:visible;transform-origin:40px 28px}
 #isle.fly svg{animation:soar .16s var(--t) linear backwards,quiver .9s calc(var(--t) + .16s)}
 @media(orientation:landscape){#isle{display:none}}
 @keyframes soar{from{transform:translateY(90vh)}}
@@ -2634,9 +2635,10 @@ function listen() {
   cue = setTimeout(listen, act ? 100 : 20);
 }
 function volley() {
-  const isle = $("isle");
-  if (!APPLE_TOUCH || !(parseFloat(getComputedStyle(isle).top) >= 48)) return;
-  isle.innerHTML = [[-30, 9, .5], [0, -4, .72], [31, -13, .9]].map(([x, turn, wait]) => `<i style="--x:${x};--r:${turn}deg;--t:${wait}s">${picture(arrow(""))}</i>`).join("");
+  const isle = $("isle"), inset = parseFloat(getComputedStyle(isle).paddingTop), home = matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches;
+  const lid = inset || (home ? screen.height - $("menu").offsetHeight : 0);
+  if (!/iPhone/.test(navigator.userAgent) || lid < 56 || lid > 72) return;
+  isle.innerHTML = `<b style="top:${inset ? 0 : 9}px">${[[-32, 9, .5], [0, -4, .72], [33, -13, .9]].map(([x, turn, wait]) => `<i style="--x:${x};--r:${turn}deg;--t:${wait}s">${picture(arrow(""))}</i>`).join("")}</b>`;
   isle.className = "fly";
   isle.hidden = false;
   setTimeout(() => isle.classList.remove("fly"), 2200);
