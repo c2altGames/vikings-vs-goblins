@@ -203,7 +203,8 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 #menu{background:#15151540}
 #best{display:flex;align-items:center;justify-content:center;gap:8px}
 #note:empty{display:none}
-#best svg{width:1.7rem;height:1.7rem}
+#best svg{width:1.7rem;height:1.7rem;translate:0 -.09rem}
+#best .ink *{fill:#111;stroke:#111;stroke-width:calc(2*var(--a));vector-effect:non-scaling-stroke}
 .mugs{display:flex;align-items:center;justify-content:center;gap:.7rem}
 .mugs>.mug{flex:none;width:1.6rem;height:1.6rem}
 .mug+.mug{margin-left:-.5rem}
@@ -215,7 +216,7 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 #pin i.next{border-color:var(--go)}
 #digits{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;opacity:0;font-size:2.4rem;-webkit-user-select:text;user-select:text}
 #clip{position:absolute;top:calc(100% + 16px);left:calc(50% - 1.375rem);width:2.75rem;height:2.75rem;min-height:0;padding:0;display:grid;place-items:center;background:var(--pane);box-shadow:none}
-#clip svg:not(.key){display:block;width:1.9rem;height:1.9rem}
+#clip svg:not(.key){display:block;width:1.625rem;height:1.625rem}
 #menu:has(#room:not(.off)) h1,:is(.met,.hunt) :is(#clip,claude-share,#copy),#menu:not(.met) #set,#menu:not(.hunt) #hunt{display:none!important}
 #hunt{margin:0}
 #note.soon{font-size:min(var(--l),(100vw - 48px)/15)}
@@ -289,10 +290,11 @@ p,#tip,#say{text-wrap:balance}
 claude-share{display:block}
 claude-share button{width:100%}
 [hidden],.off,claude-share:not([hidden]):not(.off)+#copy{display:none!important}
+@media(max-height:480px),(max-height:560px) and (orientation:landscape){#menu .acts{max-width:46rem;display:flex;flex-flow:row wrap;justify-content:center}#menu .acts>*{flex:0 0 calc(50% - var(--gap)/2)}#menu .acts>:is(p,#carry){flex-basis:100%}}
 @media(orientation:landscape){#room{margin-top:0}#clip{top:calc(50% - 1.375rem);left:calc(100% + 14px)}}
 @media(orientation:landscape) and (max-height:700px){#room{gap:12px}#pin i{width:2.75rem;height:3.25rem;font-size:1.9rem}}
 @media(orientation:landscape) and (max-height:560px){#room{align-self:flex-start}#roomT{line-height:1.5;font-size:var(--m)}#clip{top:calc(100% + 14px);left:calc(50% - 1.375rem)}}
-@media(max-height:480px){.panel{padding-block:16px}h1{margin:0}#menu .acts{display:flex;flex-flow:row wrap;justify-content:center}#menu .acts>*{flex:0 0 calc(50% - var(--gap)/2)}#menu .acts>:is(p,#carry){flex-basis:100%}.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acts p{grid-column:1/-1;justify-self:center}#carry{grid-column:1/-1}}
+@media(max-height:480px){.panel{padding-block:16px}h1{margin:0}.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acts p{grid-column:1/-1;justify-self:center}#carry{grid-column:1/-1}}
 #pick{justify-content:center;gap:26px;background:none}
 #pickT{margin:0 0 10px;font-size:var(--m);display:grid;place-content:center}
 #pickN:not(:empty){margin-bottom:10px}
@@ -395,7 +397,7 @@ claude-share button{width:100%}
 @media(min-width:1280px) and (min-height:900px){:root{--s:.875rem}}
 .wait{white-space:nowrap;font-size:min(var(--m),(100vw - 48px)/(var(--n) + 2))}
 .wait::after{content:"...";position:absolute;letter-spacing:-.5em;animation:dots 1.6s step-end infinite}
-@keyframes dots{0%{clip-path:inset(-6px 100% -6px -6px)}25%{clip-path:inset(-6px 66.7% -6px -6px)}50%{clip-path:inset(-6px 33.3% -6px -6px)}75%{clip-path:inset(-6px)}}
+@keyframes dots{0%{clip-path:inset(-6px 100% -6px -6px)}25%{clip-path:inset(-6px calc(66.7% - var(--a)) -6px -6px)}50%{clip-path:inset(-6px calc(33.3% - var(--a)) -6px -6px)}75%{clip-path:inset(-6px)}}
 @property --hole{syntax:"<length>";inherits:false;initial-value:0px}
 #studio{--hole:-9vmax;--hit:.13s;position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#151515;transition:--hole .6s cubic-bezier(.5,0,.8,.6)}
 #studio.gone{--hole:75vmax;-webkit-mask:radial-gradient(circle,#0000 var(--hole),#000 calc(var(--hole) + 9vmax));mask:radial-gradient(circle,#0000 var(--hole),#000 calc(var(--hole) + 9vmax))}
@@ -461,7 +463,7 @@ claude-share button{width:100%}
 <div class="acts">
 <p id="best" class="o" hidden></p>
 <p id="note" class="o"></p>
-<button id="carry" class="go" data-on="main" hidden><span id="carryT"></span></button>
+<button id="carry" class="go" data-on="main multi" hidden><span id="carryT"></span></button>
 <button id="solo" class="go mugs" data-on="main" disabled><span data-word="solo"></span></button>
 <button id="multi" class="mugs" data-on="main" disabled><span data-word="multi"></span></button>
 <button id="quick" class="go" data-on="multi"><span data-word="quick"></span></button>
@@ -1233,7 +1235,8 @@ function play(kind, side, start) {
   enter(kind);
 }
 const STASH = 5000;
-let saved = null, stashed = 0, after = null;
+const SLOTS = { solo: "game", duo: "team" }, saves = {};
+let stashed = 0, after = null;
 function packed() {
   const n = g.save(), from = view(Uint8Array, g.packed(), n);
   let text = "";
@@ -1252,25 +1255,30 @@ function unpack(data, guest) {
 function stash() {
   if (mode !== "play" || g.ended() || net.state === "play" && !net.met) return;
   stashed = performance.now();
-  saved = { form: g.saveForm(), wave: g.wave(), kind: gameMode, seed: net.seed, side: g.seat(), code: net.code, tick: g.tick(), was: prior, data: packed() };
-  keep("game", JSON.stringify(saved));
+  const slot = crew(gameMode), run = saves[slot] = { form: g.saveForm(), wave: g.wave(), kind: gameMode, seed: net.seed, side: g.seat(), code: net.code, tick: g.tick(), was: prior, data: packed() };
+  keep(SLOTS[slot], JSON.stringify(run));
 }
-function forget() {
-  if (!saved) return;
-  saved = null;
-  keep("game", "");
+function forget(slot = crew(gameMode)) {
+  if (!saves[slot]) return;
+  delete saves[slot];
+  keep(SLOTS[slot], "");
 }
 function recall() {
-  try { saved = JSON.parse(kept("game") || "null"); } catch {}
-  if (saved?.form !== g.saveForm()) saved = null;
+  for (const slot in SLOTS) {
+    try {
+      const run = JSON.parse(kept(SLOTS[slot]));
+      if (run.form === g.saveForm() && crew(run.kind) === slot) saves[slot] = run;
+    } catch {}
+  }
 }
 function carry() {
+  const run = saves[crew(page === "main" ? "solo" : "net")];
   enterFull();
-  if (saved.kind === "net") { net.code = saved.code || ""; net.guest = saved.side; menu("seek"); put("note", words.retry); net.back(saved); }
-  else revive(saved);
+  if (run.kind === "net") { net.code = run.code || ""; net.guest = run.side; menu("seek"); put("note", words.retry); net.back(run); }
+  else revive(run);
 }
 function revive(run) {
-  if (!unpack(run.data, 0)) { forget(); menu("main"); return false; }
+  if (!unpack(run.data, 0)) { forget(crew(run.kind)); menu("main"); return false; }
   g.leaveNet();
   g.wake();
   enter(run.kind, run.was, g.wave());
@@ -1307,10 +1315,11 @@ function tune(way) {
 function tab(name) {
   for (const el of document.querySelectorAll("[data-on]")) el.classList.toggle("off", !el.dataset.on.split(" ").includes(name));
   page = name;
-  $("carry").hidden = !saved;
-  $("solo").classList.toggle("go", !saved);
-  if (saved) sized($("carryT"), `${words.resume} - ${word("wave", Math.max(saved.wave, 1))}`);
-  const was = g && ["main", "multi"].includes(name) && records(name === "main" ? "solo" : "duo"), mark = !!was?.best;
+  const run = saves[name === "main" ? "solo" : "duo"];
+  $("carry").hidden = !run;
+  for (const id of ["solo", "quick"]) $(id).classList.toggle("go", !run);
+  if (run) sized($("carryT"), `${words.resume} - ${word("wave", Math.max(run.wave, 1))}`);
+  const was = g && ["main", "multi"].includes(name) && records(name === "main" ? "solo" : "duo"), mark = !!was?.best && !(name === "multi" && run);
   hide("best", !mark);
   if (mark) $("best").innerHTML = picture(CROWN) + `<span>${words.best}: ${laurel(was)}</span>`;
   put("note", mark ? "" : idling());
@@ -1416,8 +1425,9 @@ const TABS = [
 const SCROLL = pair(["#f7dda6", "#e3bf7e"], "11 9h21v46H11", "32 9h21v46H32") + pair(["#d3ab6c", "#b98f52"], "6 4h26v9H6M6 51h26v9H6", "32 4h26v9H32M32 51h26v9H32") + poly("#6b4226", "18 20h28v5H18M18 30h28v5H18M18 40h18v5H18");
 const FACE = inked(poly("currentColor", "41 41h24v24H41") + poly("#111", "46 47h4v9h-4M56 47h4v9h-4")), SKINS = ["#ffc780", "#73c7ff"];
 const picture = p => `<svg viewBox="-3 -3 70 70" aria-hidden="true">${inked(p)}</svg>`, svg = k => picture(ICON[k]);
-const COPY = pair(WHITE, "24 4h16v40H24", "40 4h16v40H40") + pair(["#b9d3e8", "#8fb0cc"], "8 20h16v40H8", "24 20h16v40H24") + poly("#5d7f9c", "15 30h18v5H15M15 41h18v5H15");
-const TICK = poly("#7be37b", "6 34l9-9 11 11 23-23 9 9-32 32");
+const sketch = p => `<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const COPY = sketch('<path stroke="#fff" d="M6 7H14A2.500 2.500 0 0 1 16.500 9.500V21A2.500 2.500 0 0 1 14 23.500H6A2.500 2.500 0 0 1 3.500 21V9.500A2.500 2.500 0 0 1 6 7ZM9 7V5A2.500 2.500 0 0 1 11.500 2.500H19.500A2.500 2.500 0 0 1 22 5V16.500A2.500 2.500 0 0 1 19.500 19H16.500"/>');
+const TICK = sketch('<path stroke="#7be37b" d="M4.500 14l5.500 5.500L21.500 8"/>');
 const SIGNS = [
   pair(GOLD, "32 6H14L6 14v36l8 8h18", "32 6h18l8 8v36l-8 8H32") + poly("#1d1a18", "17 20h9v12h-9M38 20h9v12h-9M15 37h34v5l-7 9H22l-7-9") + poly("#f0524b", "25 46h14l-3 5h-8"),
   pair(["#f5695c", "#d63f3a"], "32 6H14L6 14v36l8 8h18", "32 6h18l8 8v36l-8 8H32") + poly("#1d1a18", "11 17l17 8v6l-17-8M53 17l-17 8v6l17-8M17 29l9 4v5h-9M47 29l-9 4v5h9M18 52l6-9h16l6 9h-7l-3-4h-8l-3 4"),
@@ -1972,7 +1982,7 @@ const ofMate = b => b.value.startsWith("mate"), ofRelics = b => /relics$/i.test(
 $("talk").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M2 3h20v14H12l-5 5v-5H2zM6 8.500v3h3v-3zM10.500 8.500v3h3v-3zM15 8.500v3h3v-3z"/></svg>';
 $("signs").innerHTML = SIGNS.map((p, k) => `<button value="${k}">${picture(p)}</button>`).join("");
 for (const b of $("signs").children) b.onclick = () => { if (mode === "menu") net.cry(+b.value); else g.show(+b.value); chat(false); };
-$("clip").lastElementChild.innerHTML = picture(COPY);
+$("clip").lastElementChild.innerHTML = COPY;
 for (const b of SHEETS) b.innerHTML = picture(`<g class="glyph">${b.value === "endL" ? SCROLL : TABS[+ofRelics(b)]}</g>` + (b.value === "endL" ? "" : `<g class="who">${FACE}</g>`));
 function flip(name) {
   SHEETS.forEach(b => {
@@ -2214,7 +2224,7 @@ addEventListener("pointerup", e => {
   const { from, on, x, y } = grip;
   letGo();
   if (!on || !reachable(on)) return;
-  if (on === from && (e.pointerType === "mouse" ? from.contains(e.target) : from.closest("claude-share,#copy,#clip,#join,#yes") && Math.hypot(e.clientX - x, e.clientY - y) < 10)) return;
+  if (on === from && (e.pointerType === "mouse" ? from.contains(e.target) : from.closest("claude-share,#copy,#clip,#join") && Math.hypot(e.clientX - x, e.clientY - y) < 10)) return;
   on.click();
   slid = performance.now();
 });
@@ -2924,11 +2934,10 @@ function invited() {
   const link = /^#(\d{4})$/.exec(location.hash)?.[1], [code, guest, at] = (kept("room") || "").split(",");
   if (link) {
     history.replaceState(null, "", location.pathname + location.search);
-    fresh(() => room(link, 1));
+    room(link, 1);
   }
   else if (Date.now() - at < KEPT) room(code, +guest);
 }
-const fresh = then => { if (saved) ask("fresh", then); else then(); };
 const invite = async () => {
   const text = `${words.code}: ${net.code}`, url = `${LINK}#${net.code}`;
   if (using === "touch" && navigator.share) {
@@ -2943,22 +2952,22 @@ const invite = async () => {
   net.told = performance.now() + 4000;
 };
 $("carry").onclick = carry;
-$("solo").onclick = () => fresh(solo);
+$("solo").onclick = () => { if (saves.solo) ask("fresh", solo); else solo(); };
 $("multi").onclick = () => tab("multi");
-$("quick").onclick = () => fresh(quick);
-$("host").onclick = () => fresh(() => room(`${seed() % 10000}`.padStart(4, "0"), 0));
-$("join").onclick = () => fresh(() => {
+$("quick").onclick = quick;
+$("host").onclick = () => room(`${seed() % 10000}`.padStart(4, "0"), 0);
+$("join").onclick = () => {
   type("");
   tab("code");
   if (using !== "pad") $("digits").focus({ preventScroll: true });
-});
+};
 $("set").onclick = () => net.nod(+!net.ok);
 let clipped = 0;
 $("clip").onclick = async () => {
   try { await navigator.clipboard.writeText(net.code); } catch { nope(); return; }
   clearTimeout(clipped);
-  $("clip").lastElementChild.innerHTML = picture(TICK);
-  clipped = setTimeout(() => { $("clip").lastElementChild.innerHTML = picture(COPY); }, 1500);
+  $("clip").lastElementChild.innerHTML = TICK;
+  clipped = setTimeout(() => { $("clip").lastElementChild.innerHTML = COPY; }, 1500);
 };
 $("copy").onclick = invite;
 $("digits").oninput = () => type($("digits").value);
