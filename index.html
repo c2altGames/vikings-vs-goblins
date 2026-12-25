@@ -216,11 +216,13 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 #pin i.next{border-color:var(--go)}
 #digits{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;opacity:0;font-size:2.4rem;-webkit-user-select:text;user-select:text}
 #clip{position:absolute;top:calc(100% + 16px);left:calc(50% - 1.375rem);width:2.75rem;height:2.75rem;min-height:0;padding:0;display:grid;place-items:center;background:var(--pane);box-shadow:none}
-#saved{display:flex;border:3px solid #fff;border-radius:10px;outline:2px solid #111;background:#fff;box-shadow:var(--drop);transition:transform .2s cubic-bezier(.2,2.2,.4,1),box-shadow .12s,filter .15s}
+#saved{display:flex;border:3px solid #fff;border-radius:10px;outline:2px solid #111;background:#fff;box-shadow:var(--drop);transition:transform .2s cubic-bezier(.2,2.2,.4,1),box-shadow .12s}
 #saved button{--dip:0px;--sink:0;min-height:calc(var(--tall) - 6px);border:0;outline:0;box-shadow:none!important;transform:none!important}
 #saved #carry{flex:1;border-radius:7px 0 0 7px}
 #saved #wipe{flex:0 0 3.25rem;padding:0;display:grid;place-items:center;border-left:3px solid #fff;border-radius:0 7px 7px 0;background:var(--pane);transition:background .15s}
-#wipe svg:not(.key){transition:transform .2s cubic-bezier(.2,2.2,.4,1)}
+#wipe svg:not(.key){overflow:visible}
+#wipe svg:not(.key),.lid{transition:transform .2s cubic-bezier(.2,2.2,.4,1)}
+.lid{transform-origin:21px 7px}
 :is(#clip,#wipe) svg:not(.key){display:block;width:1.625rem;height:1.625rem}
 #menu:has(#room:not(.off)) h1,:is(.met,.hunt) :is(#clip,claude-share,#copy),#menu:not(.past) #bot,#menu:not(.met) #set,#menu:not(.hunt) #hunt{display:none!important}
 #hunt{margin:0}
@@ -242,8 +244,6 @@ button:is(#pause,#gear,#talk){--dip:2px;--sink:.16}
 s{position:relative;text-decoration:none}
 button.press:not(.card){filter:brightness(.78)!important;transition-duration:.06s}
 :is(.acts,.box) .press{transform:translateY(3px)!important;box-shadow:0 0 0 2px #111!important}
-.grip button:not(.press),.grip #saved:not(:has(.press)){filter:brightness(.6) saturate(.8)}
-.grip #saved:not(:has(.press)) button{filter:none!important}
 @media (hover:hover){
 body:not(.pad) button:not(.card,:disabled):hover{transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111;filter:brightness(1.12)}
 body:not(.pad) .modes button:not(:disabled):hover{transform:scale(1.06);box-shadow:none;filter:brightness(1.4)}
@@ -252,10 +252,9 @@ body:not(.pad) #sheets :hover .glyph{opacity:1}
 body:not(.pad) :is(.flip,.row,#keymap button,#tongues button):hover{transform:none;box-shadow:none;filter:brightness(1.4)}
 body:not(.pad) :is(#pause,#gear,#talk):hover{transform:none;background:var(--rule)}
 body:not(.pad) #saved:has(#carry:hover){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111}
-body:not(.pad) :is(.acts,.modes):has(button:not(:disabled,:where(#wipe)):hover) button:not(:hover),body:not(.pad) .acts:has(button:not(:disabled,:where(#wipe)):hover) #saved:not(:hover){filter:brightness(.6) saturate(.8)}
-body:not(.pad) #saved:not(:hover) button{filter:none!important}
-body:not(.pad) #saved #wipe:hover{background:#453e38;filter:none}
-body:not(.pad) #wipe:hover svg:not(.key){transform:scale(1.2)}
+body:not(.pad) #saved #wipe:hover{background:#3e3832}
+body:not(.pad) #wipe:hover svg:not(.key){transform:translateY(2px) scale(1.25)}
+body:not(.pad) #wipe:hover .lid{transform:rotate(20deg)}
 }
 .tab button:focus-visible,.tab #saved :focus-visible{outline:4px solid #7cc8ff;z-index:1}
 .pad button:not(.card):focus{transform:translateY(3px) scale(1.04);filter:brightness(1.12);outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
@@ -264,12 +263,11 @@ body:not(.pad) #wipe:hover svg:not(.key){transform:scale(1.2)}
 .pad :is(#pause,#gear,#talk):focus{transform:none;background:var(--rule)}
 .pad #saved:has(#carry:focus){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
 .pad #saved :focus{outline:3px solid var(--gold);outline-offset:0;z-index:1}
-.pad :is(.acts,.modes):has(button:not(:where(#wipe)):focus) button:not(:focus),.pad .acts:has(button:not(:where(#wipe)):focus) #saved:not(:has(:focus)){filter:brightness(.6) saturate(.8)}
-.pad #saved:not(:has(:focus)) button{filter:none!important}
-.pad #saved #wipe:focus{background:#453e38;filter:none}
-.pad #wipe:focus svg:not(.key){transform:scale(1.2)}
+.pad #saved #wipe:focus{background:#3e3832}
+.pad #wipe:focus svg:not(.key){transform:translateY(2px) scale(1.25)}
+:is(.pad #wipe:focus,#wipe.press) .lid{transform:rotate(20deg)}
 #menu #saved #wipe.press{background:#665c53;filter:none!important}
-#menu #wipe.press svg:not(.key){transform:scale(.75);transition-duration:.06s}
+#menu #wipe.press svg:not(.key){transform:scale(.9);transition-duration:.06s}
 #menu #saved:has(#carry.press){transform:translateY(6px) scale(.93);box-shadow:0 0 0 2px #111;transition-duration:.06s}
 .pad .dial:focus::-webkit-slider-runnable-track{border-color:var(--gold);box-shadow:0 0 16px 3px #ffd24a77}
 .pad .dial:focus::-moz-range-track{border-color:var(--gold);box-shadow:0 0 16px 3px #ffd24a77}
@@ -1462,7 +1460,7 @@ const FACE = inked(poly("currentColor", "41 41h24v24H41") + poly("#111", "46 47h
 const picture = p => `<svg viewBox="-3 -3 70 70" aria-hidden="true">${inked(p)}</svg>`, svg = k => picture(ICON[k]);
 const sketch = p => `<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const COPY = sketch('<path stroke="#fff" d="M6 7H14A2.500 2.500 0 0 1 16.500 9.500V21A2.500 2.500 0 0 1 14 23.500H6A2.500 2.500 0 0 1 3.500 21V9.500A2.500 2.500 0 0 1 6 7ZM9 7V5A2.500 2.500 0 0 1 11.500 2.500H19.500A2.500 2.500 0 0 1 22 5V16.500A2.500 2.500 0 0 1 19.500 19H16.500"/>');
-const BIN = sketch('<path stroke="#fff" d="M4 7H22M9.500 7V5A2 2 0 0 1 11.500 3H14.500A2 2 0 0 1 16.500 5V7M6 7L7 21A2 2 0 0 0 9 23H17A2 2 0 0 0 19 21L20 7M11 11.500V18.500M15 11.500V18.500"/>');
+const BIN = sketch('<path class="lid" stroke="#fff" d="M4 7H22M9.500 7V5A2 2 0 0 1 11.500 3H14.500A2 2 0 0 1 16.500 5V7"/><path stroke="#fff" d="M6 7L7 21A2 2 0 0 0 9 23H17A2 2 0 0 0 19 21L20 7M11 11.500V18.500M15 11.500V18.500"/>');
 const TICK = sketch('<path stroke="#7be37b" d="M4.500 14l5.500 5.500L21.500 8"/>');
 const SIGNS = [
   pair(GOLD, "32 6H14L6 14v36l8 8h18", "32 6h18l8 8v36l-8 8H32") + poly("#1d1a18", "17 20h9v12h-9M38 20h9v12h-9M15 37h34v5l-7 9H22l-7-9") + poly("#f0524b", "25 46h14l-3 5h-8"),
@@ -2219,12 +2217,7 @@ function reachable(b) {
 }
 function press(b) {
   if (b === grip.on) return;
-  for (const x of [grip.on, b]) {
-    if (!x) continue;
-    x.classList.toggle("press", x === b);
-    const group = x.closest(".acts,.modes");
-    if (group) group.classList.toggle("grip", !!b && b.id !== "wipe" && group.contains(b));
-  }
+  for (const x of [grip.on, b]) x?.classList.toggle("press", x === b);
   grip.on = b;
 }
 function slide({ clientX: x, clientY: y }) {
