@@ -252,6 +252,7 @@ h2{margin:0;font-size:var(--xl);font-weight:400}
 .acts{width:100%;max-width:var(--col);display:flex;flex-direction:column;gap:var(--gap)}
 button{position:relative;min-height:var(--tall);border:3px solid #fff;border-radius:10px;outline:2px solid #111;background:#c4c3be;color:#111;font:inherit;font-size:var(--m);box-shadow:var(--drop);touch-action:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,2.2,.4,1),box-shadow .12s,filter .15s}
 button.go{background:var(--go)}
+button.poor{background:var(--bad)}
 button *{pointer-events:none}
 button:not(.card){--dip:4px;--sink:.1;translate:0 calc(var(--p,0)*var(--dip));scale:calc(1 - var(--p,0)*var(--sink))}
 button:is(.row,.flip){--dip:2px;--sink:.05}
@@ -362,7 +363,6 @@ claude-share button{width:100%}
 .lift .gain{animation:beat .35s ease-out}
 #foot{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
 #redraw{display:flex;align-items:center;gap:.5em;min-height:2.75rem;padding:0 16px;white-space:nowrap}
-#redraw:disabled{opacity:1;filter:brightness(.45)}
 #road{container-type:inline-size;display:flex;align-items:center;justify-content:center;gap:.8%;width:100%;max-width:26rem;padding-top:1.25rem}
 #foot,#pickN{animation:deal .2s .12s backwards}
 #road>*{position:relative;flex:1 1 0;aspect-ratio:1;border-radius:2px;outline:var(--a) solid #111;background:#57504a}
@@ -943,13 +943,14 @@ addEventListener("click", e => {
   if (late || !b.closest("claude-share")) { e.preventDefault(); e.stopImmediatePropagation(); }
   if (late || due) return;
   if (b.id === "join" && using !== "pad") $("digits").focus({ preventScroll: true });
-  blip();
+  const poor = b.classList.contains("poor");
+  if (poor) nope(); else blip();
   const wait = mood(b).press > .8 ? 0 : DIP, from = scene(), ware = g.ware(), seen = reachable(b);
   if (wait) {
     b.classList.add("press");
     setTimeout(() => b.classList.remove("press"), wait);
   }
-  if (b.closest("claude-share")) return;
+  if (poor || b.closest("claude-share")) return;
   due = setTimeout(() => {
     due = 0;
     if (b.disabled || scene() !== from || seen && !reachable(b) || b.id === "buyIt" && g.ware() !== ware) { $("digits").blur(); return; }
@@ -1584,9 +1585,10 @@ function choose(k) {
   g.choose(k);
   return true;
 }
-const hand = () => [...$("cards").children, $("redraw")].filter(b => !b.hidden && !b.disabled);
+const hand = () => [...$("cards").children, $("redraw")].filter(b => !b.hidden);
 function take(b) {
   if (b !== $("redraw")) choose([...$("cards").children].indexOf(b));
+  else if (b.classList.contains("poor")) nope();
   else if (able()) g.redraw();
 }
 const dealtNow = () => [0, 1, 2].map(k => [g.cardKind(k), g.cardRank(k)]).join();
@@ -1699,13 +1701,10 @@ function cards() {
   if (mine >= 0 && (!open || !lifted || (mine !== chose && held === null))) lift(list[mine]);
   chose = mine;
   if (!open) return;
-  const price = g.redrawPrice(), dear = g.gold() < price;
+  const price = g.redrawPrice();
   hide("redraw", !price);
   put("cost", price + "");
-  if ($("redraw").disabled !== dear) {
-    $("redraw").disabled = dear;
-    if (lifted === $("redraw")) lift(null);
-  }
+  $("redraw").classList.toggle("poor", g.gold() < price);
   if (mine < 0 && lifted !== lent && !paused && !g.held() && g.timeLeft() === 1) g.choose([...list].indexOf(lifted));
   if (mine >= 0 && $("pickT").classList.contains("big")) {
     $("pickT").style.minHeight = $("pickT").offsetHeight + "px";
@@ -1728,8 +1727,9 @@ function ware() {
     text.textContent = perk(kind, held + 1);
     cost.lastChild.textContent = price;
     why.textContent = full ? words.have : words.poor;
-    cost.disabled = full || poor;
-    tip.className = `box o r${g.wareTier(kind)}${cost.disabled ? " poor" : ""}`;
+    cost.disabled = full;
+    cost.classList.toggle("poor", poor && !full);
+    tip.className = `box o r${g.wareTier(kind)}${full || poor ? " poor" : ""}`;
   }
   hang(tip, g.wareSpot(k), true);
 }
@@ -2358,7 +2358,6 @@ for (const t of ["pointermove", "pointerover"]) $("pick").addEventListener(t, e 
   lift(card || rest(), !!card && mouse && e.pointerId === held);
 });
 $("pick").addEventListener("pointerup", e => {
-  if ($("redraw").disabled && !$("redraw").hidden && covers($("redraw"), e)) nope();
   if (e.pointerId !== held) return;
   const card = under(e);
   held = null;
