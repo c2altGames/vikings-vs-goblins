@@ -2481,7 +2481,7 @@ canvas.addEventListener("pointermove", e => {
   stick.dy = d > 9 ? dy : 0;
   place("knob", e.clientX, e.clientY);
 });
-const covers = (b, { clientX: x, clientY: y }) => { const r = b.getBoundingClientRect(); return Math.hypot(beyond(x, r.left, r.width), beyond(y, r.top, r.height)) < 1; };
+const covers = (b, { clientX: x, clientY: y }, by = 1) => { const r = b.getBoundingClientRect(); return Math.hypot(beyond(x, r.left, r.width), beyond(y, r.top, r.height)) < by; };
 canvas.addEventListener("pointerup", e => {
   const tap = e.pointerType === "mouse" ? !e.button : stick && e.pointerId === stick.id && !stick.dx && !stick.dy;
   if (tap && !$("ware").hidden && $("buyIt").disabled && covers($("buyIt"), e)) nope();
@@ -3300,6 +3300,11 @@ for (const t of ["focus", "click", "keydown"]) $("digits").addEventListener(t, t
 document.addEventListener("selectionchange", tail);
 $("digits").onblur = () => { scrollTo(0, 0); dodge(); };
 visualViewport.addEventListener("resize", dodge);
+for (const t of ["mousedown", "touchend"]) $("menu").addEventListener(t, e => {
+  if (page !== "code" || e.target.closest("button") || covers($("pin"), e.changedTouches?.[0] || e, 20)) return;
+  e.preventDefault();
+  $("digits").blur();
+});
 $("back").onclick = () => {
   if (page === "room") keep("room", "");
   if (page === "multi") tab("main"); else if (page === "code") { $("digits").blur(); tab("multi"); } else menu(net.run ? "main" : "multi");
