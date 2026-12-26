@@ -1553,8 +1553,8 @@ const SIGNS = [
   pair(["#f5695c", "#d63f3a"], "32 6H14L6 14v36l8 8h18", "32 6h18l8 8v36l-8 8H32") + poly("#1d1a18", "11 17l17 8v6l-17-8M53 17l-17 8v6l17-8M17 29l9 4v5h-9M47 29l-9 4v5h9M18 52l6-9h16l6 9h-7l-3-4h-8l-3 4"),
   poly("#f5792e", "31 2c3 11 11 14 15 22 1-3 1-6 0-10 8 9 11 18 11 26 0 13-11 22-25 22S7 53 7 40c0-9 5-15 9-22 1 5 3 8 5 9 0-10 4-18 10-25") + poly("#ffc531", "32 27c2 7 13 11 13 21 0 8-6 14-13 14s-13-6-13-13c0-6 3-9 5-13 1 3 2 4 4 5 0-6 1-10 4-14") + poly("#fff3c4", "32 44c1 4 6 6 6 11 0 4-3 7-6 7s-6-3-6-7c0-5 5-7 6-11"),
   HEART,
-  poly("#ffc780", "22 32v-9l6-9V6l3-4h6l3 4v11l-3 9v6zM26 26h29l2 2v5l-2 2H26zM26 35h31l2 2v5l-2 2H26zM26 44h29l2 2v5l-2 2H26zM26 53h26l2 2v5l-2 2H26zM10 30h20v32H17l-7-6") + poly("#e0a058", "31 34h25v2H31zM31 43h27v2H31zM31 52h25v2H31zM10 50v6l7 6h34l3-3v-3H19") + poly("#fff0dc", "31 5h6v7h-6"),
-  poly("#ffc780", "24 6l3-4h7l3 4v38h-13zM11 28l3-4h7l3 4v17H11zM37 28l3-4h6l3 4v17H37zM49 32l2-4h5l3 4v14H49zM9 42h50v12l-8 8H21L9 52") + poly("#e0a058", "24 24h2v18h-2M37 24h2v18h-2M49 30h2v14h-2M9 52v-6l10 9h34l6-6v5l-8 8H21") + poly("#fff0dc", "27 5h7v7h-7") + poly("#ffc780", "5 40l6-5 17 8-3 8-16-3")
+  poly("#ffc780", "5 33l4-4h9l9-12V7l4-5h6l4 5v11l-4 10h19l3 3v2l-3 3h2l3 3v3l-3 3h-2l3 3v3l-3 3h-4l3 3v2l-3 3H14l-9-8") + poly("#e0a058", "36 2h1l4 5v11l-4 10h-5l5-11V7l-3-5zM28 33H59l-3 3H28zM28 42H61l-3 3H28zM28 51H59l-3 3H28zM5 46l13 12H55v1l-3 3H14l-9-8"),
+  poly("#ffc780", "14 30l3-4h4l3 4V7l4-5h5l4 5v23l3-4h5l3 4v4l3-3h3l4 4v18l-9 9H22l-8-7-9-7v-8l4-5h3l2 3") + poly("#e0a058", "32 2h1l4 5v32h-3.5V7l-3-5zM5 45l10 8 8 4h23l12-9v5l-9 9H22l-8-7-9-7") + poly("#c4803c", "23.2 30h1.6v11h-1.6zM36.2 30h1.6v11h-1.6zM47.2 34h1.6v8h-1.6zM13.2 40h1.6v9h-1.6") + poly("#ffe6c4", "26.5 9l1.5-2.5h3L32.5 9v5h-6")
 ];
 const READY = pair(["#7be37b", "#3fae4a"], "4 35l9-9 12 12v18", "25 38L51 12l9 9-35 35");
 const speaker = v => picture(pair(STEEL, "3 22h16v10H3", "3 32h16v10H3") + pair(WHITE, "17 22L35 8v24H17", "17 32h18v24L17 42") + (v > 0 ? pair(GOLD, "42 24h6v8h-6", "42 32h6v8h-6") : pair(["#f0524b", "#c4323c"], "40 25l4-4 7 7v8l-7 7-4-4 7-7", "62 25l-4-4-7 7v8l7 7 4-4-7-7")) + (v > .5 ? pair(GOLD, "54 16h6v16h-6", "54 32h6v16h-6") : ""));
@@ -1720,7 +1720,7 @@ function cards() {
   }
   put("pickN", g.timeLeft() ? g.timeLeft() + "" : "");
 }
-const RAVEN = 2, CLOVER = 6;
+const RAVEN = 2;
 const perk = (kind, n) => words.perk[kind].replace("{n}", n * g.wareStep(kind));
 function ware() {
   const k = paused ? -1 : g.ware(), tip = $("ware");
@@ -1731,7 +1731,7 @@ function ware() {
     tip.dataset.key = key;
     const [name, text, cost, why] = tip.children;
     name.textContent = words.ware[kind];
-    text.textContent = perk(kind, kind === CLOVER ? 1 : held + 1);
+    text.textContent = perk(kind, 1);
     cost.lastChild.textContent = price;
     why.textContent = full ? words.have : words.poor;
     cost.disabled = full;
