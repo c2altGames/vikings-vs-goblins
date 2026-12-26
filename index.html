@@ -792,7 +792,7 @@ const raw = atob(WASM), bytes = new Uint8Array(raw.length);
 for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
 const BUILD = 49431593;
 const canvas = $("c");
-const gl = canvas.getContext("webgl", { antialias: true, stencil: true, alpha: false, powerPreference: "high-performance" });
+const gl = canvas.getContext("webgl", { antialias: devicePixelRatio < 2.5, stencil: true, alpha: false, powerPreference: "high-performance" });
 let g, mode = "menu", gameMode = "solo", paused = false, base = [];
 let last = 0, wave = 0, camp = 0, chose = -1, fallen = 0, sayT = 0, dealt = 0, ready = 0, pressed = 0, held = null, lifted = null, lent = null, leaving = 0, landed = true, sharp = 3;
 let stick = null, spare = [], keys = {}, lesson = 0, shotsWere = 0;
@@ -963,7 +963,7 @@ addEventListener("click", e => {
   }, wait + (b.id === "wipe" ? 0 : DIP));
 }, true);
 
-let inks, ink, cold, edgeProg, frames = 0, bufs, sheet, frameBuf, deep, laid = [], drawn = false, edges = true, rim = 2, reach = 2, ratio = 0, floorId = -1, templeId = -1, mapId = -1;
+let inks, ink, cold, edgeProg, pasteProg, frames = 0, bufs, sheet, frameBuf, edgeBuf, deep, laid = [], drawn = false, edges = true, rim = 2, reach = 2, ratio = 0, floorId = -1, templeId = -1, mapId = -1;
 const FLAT = 0, FLOOR = 1, SOLID = 2, VEIL = 3, DEPTH = 4, DARK = 5, POND = 6, SCREEN = 7, PLAIN = [FLAT, DARK, SCREEN];
 const DYES = {
   "m": at => gl.uniformMatrix4fv(at, false, view(Float32Array, g.matrix(), 16)),
@@ -1028,7 +1028,11 @@ function warm() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 }
 function setup() {
-  edgeProg = program(`attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}`, `precision highp float;varying vec2 u;uniform sampler2D t;uniform vec4 o;
+  const spread = `attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+  pasteProg = program(spread, `precision highp float;varying vec2 u;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,u);}`);
+  gl.useProgram(pasteProg);
+  gl.uniform1i(gl.getUniformLocation(pasteProg, "t"), 2);
+  edgeProg = program(spread, `precision highp float;varying vec2 u;uniform sampler2D t;uniform vec4 o;
   float far(vec2 v){return dot(texture2D(t,v).rgb,vec3(1.,1./255.,1./65025.));}
   float drop(vec2 v,float z){return max(far(u+v)+far(u-v)-2.*z,0.);}
   void main(){
@@ -1064,6 +1068,9 @@ function setup() {
   const depth = gl.createRenderbuffer();
   gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
   gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+  edgeBuf = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, edgeBuf);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture(gl.TEXTURE2, gl.NEAREST), 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   texture(gl.TEXTURE0, gl.LINEAR);
   floorId = templeId = mapId = -1;
@@ -1103,8 +1110,10 @@ function resize() {
   rim = 2 * r * z;
   reach = far + 2;
   drawn = false;
-  gl.activeTexture(gl.TEXTURE1);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, ...deep, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  for (const unit of [gl.TEXTURE1, gl.TEXTURE2]) {
+    gl.activeTexture(unit);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, ...deep, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  }
   gl.activeTexture(gl.TEXTURE0);
   gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, ...deep);
   gl.useProgram(edgeProg);
@@ -1174,6 +1183,15 @@ function clip(w, h, pad) {
   const [x0, y0, x1, y1] = view(Float32Array, g.litBox(), 4), kx = w / canvas.width, ky = h / canvas.height, left = Math.floor(x0 * kx) - pad, low = Math.floor(h - y1 * ky) - pad;
   gl.scissor(left, low, Math.ceil(x1 * kx) + pad - left, Math.ceil(h - y0 * ky) + pad - low);
 }
+function trace(program, w, h, pad) {
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, sheet);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.SCISSOR_TEST);
+  clip(w, h, pad);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.disable(gl.SCISSOR_TEST);
+}
 const FADE = [[0, 255], [.18, 216], [.45, 140], [.72, 64], [1, 0]], phone = CSS.supports("-webkit-touch-callout", "none") && matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches;
 let shade;
 function dusk() {
@@ -1197,6 +1215,7 @@ function paint() {
   }
   frames++;
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+  const coarse = deep[0] < canvas.width;
   if (edges) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, frameBuf);
     gl.viewport(0, 0, ...deep);
@@ -1210,6 +1229,14 @@ function paint() {
     draw(9);
     draw(2);
     gl.disable(gl.SCISSOR_TEST);
+    if (coarse) {
+      gl.disable(gl.DEPTH_TEST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, edgeBuf);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      trace(edgeProg, ...deep, 2);
+      gl.enable(gl.DEPTH_TEST);
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -1237,15 +1264,7 @@ function paint() {
   draw(11);
   gl.depthMask(true);
   gl.disable(gl.DEPTH_TEST);
-  if (edges) {
-    gl.useProgram(edgeProg);
-    gl.bindBuffer(gl.ARRAY_BUFFER, sheet);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.SCISSOR_TEST);
-    clip(canvas.width, canvas.height, 1);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.disable(gl.SCISSOR_TEST);
-  }
+  if (edges) trace(coarse ? pasteProg : edgeProg, canvas.width, canvas.height, 1);
   if (g.vertCount(6)) outline();
   reveal(...view(Int32Array, g.veil(), 3));
   dip(SCREEN);
@@ -2135,7 +2154,7 @@ function graphics(name) {
 }
 function settle() {
   trial = null;
-  if (look === "auto") keep("grade", [tier, Date.now(), norm]);
+  if (look === "auto") keep("rung", [tier, Date.now(), norm]);
 }
 function restart() {
   spent = Math.min(spent, -1);
@@ -3352,10 +3371,10 @@ for (const name in DIALS) {
   loud(name, was === null || !(was >= 0 && was <= 100) ? DIALS[name] : +was);
 }
 for (const b of SHEETS) b.onclick = () => flip(b.value);
-for (const b of MODES) b.onclick = () => { graphics(b.value); keep("graphics", b.value); keep("grade", ""); };
+for (const b of MODES) b.onclick = () => { graphics(b.value); keep("graphics", b.value); keep("rung", ""); };
 graphics(MODES.some(b => b.value === kept("graphics")) ? kept("graphics") : "auto");
 {
-  const [was, when, pace] = (kept("grade") || "").split(",");
+  const [was, when, pace] = (kept("rung") || "").split(",");
   if (look === "auto" && LADDER[was] && Date.now() - when < REMEMBER) { norm = +pace; climb(+was); }
 }
 $("full").onclick = () => { wide = !document.fullscreenElement; keep("full", +wide); if (wide) enterFull(); else exitFull(); };
