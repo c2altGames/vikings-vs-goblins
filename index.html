@@ -228,6 +228,7 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 @keyframes blush{0%,70%{border-color:var(--bad);color:var(--bad)}}
 #digits{position:absolute;inset:0;z-index:-1;width:100%;height:45%;margin:0;padding:0;border:0;opacity:0;font-size:2.4rem;-webkit-user-select:text;user-select:text}
 #digits:not(.on),#room{pointer-events:none}
+#menu.typing{padding-bottom:calc(var(--keys) + 14px);transition:padding-bottom .2s ease-out}
 #clip{pointer-events:auto}
 #clip{position:absolute;top:calc(100% + 16px);left:calc(50% - var(--knob)/2);width:var(--knob);height:var(--knob);min-height:0;padding:0;display:grid;place-items:center;background:var(--pane);box-shadow:none}
 #saved{display:flex;border:3px solid #fff;border-radius:10px;outline:2px solid #111;background:#fff;box-shadow:var(--drop);transition:transform .2s cubic-bezier(.2,2.2,.4,1),box-shadow .12s}
@@ -1419,10 +1420,16 @@ function tune(way) {
   else if (way === "right") type(pin + spun);
   else { spun = (spun + 10 - WAY[way][1]) % 10; slots(); }
 }
+function dodge() {
+  const { offsetTop, height } = visualViewport, keys = page === "code" && document.activeElement === $("digits") ? $("menu").getBoundingClientRect().bottom - offsetTop - height : 0;
+  $("menu").classList.toggle("typing", keys > 60);
+  $("menu").style.setProperty("--keys", keys + "px");
+}
 function tab(name) {
   for (const el of document.querySelectorAll("[data-on]")) el.classList.toggle("off", !el.dataset.on.split(" ").includes(name));
   page = name;
   $("digits").classList.toggle("on", name === "code");
+  dodge();
   $("pin").classList.remove("lost");
   shelf = name === "main" ? "solo" : Date.now() - saves.quick?.at < KEPT ? "quick" : "duo";
   const run = saves[shelf];
@@ -1607,7 +1614,8 @@ function closest(list, away, now) {
   const score = b => away(b) - (b === now ? 6 : 0), best = list.reduce((a, b) => score(b) < score(a) ? b : a, list[0]);
   return best && away(best) < 14 ? best : null;
 }
-const under = ({ clientX: x, clientY: y, target }) => target?.closest("#redraw") ? null : closest([...$("cards").children], c => Math.hypot(beyond(x, c.offsetLeft, c.offsetWidth), beyond(y, c.offsetTop - 12, c.offsetHeight + 12)), lifted);
+const astray = (b, x, y, up) => Math.hypot(beyond(x, b.offsetLeft, b.offsetWidth), beyond(y, b.offsetTop - up, b.offsetHeight + up));
+const under = ({ clientX: x, clientY: y }) => !$("redraw").hidden && astray($("redraw"), x, y, 0) < 1 ? $("redraw") : closest([...$("cards").children], c => astray(c, x, y, 12), lifted);
 function lift(card, press = false) {
   if (card !== lifted) {
     if (lifted) lifted.classList.remove("lift", "press");
@@ -1644,7 +1652,7 @@ function turnOver() {
     turn(old, 0, -180, THICK / 2).onfinish = () => {
       old.remove();
       edge.remove();
-      if (k === 2 && aiming && !keyed && !lifted) lift(under({ clientX: mouseAt[0], clientY: mouseAt[1] }));
+      if (k === 2 && aiming && !keyed && !lifted?.matches(".card")) lift(under({ clientX: mouseAt[0], clientY: mouseAt[1] }));
     };
     turn(fresh, 180, 0, THICK / 2, "backwards");
   }
@@ -2314,10 +2322,10 @@ function place(id, x, y) {
 }
 $("pick").addEventListener("pointerdown", e => {
   pressed = performance.now();
-  if (e.button || early(pressed) || !undecided() || e.target.closest("#redraw")) return;
+  if (e.button || early(pressed) || !undecided()) return;
   held = e.pointerId;
-  const card = under(e);
-  lift(card || rest(), !!card && e.pointerType === "mouse");
+  const at = under(e);
+  lift(at || rest(), !!at && (e.pointerType === "mouse" || at === $("redraw")));
 });
 let mouseAt = [0, 0], stirred = 0, keyed = null, aiming = false, clicked = false, struck = false, down = false, squeeze = 0, freed = -1e4;
 for (const t of ["pointermove", "pointerover", "pointerdown", "pointerup"]) addEventListener(t, e => {
@@ -2354,16 +2362,19 @@ for (const t of ["pointermove", "pointerover"]) $("pick").addEventListener(t, e 
   if (mouse && !e.buttons && ($("pick").querySelector(".old") || resting(e))) return;
   if (mouse && !e.buttons) held = null;
   if (!mouse && e.pointerId !== held) return;
-  const card = under(e);
-  if (mouse && card && card !== lifted) hum();
-  lift(card || rest(), !!card && mouse && e.pointerId === held);
+  const at = under(e);
+  if (mouse && at && at !== lifted) hum();
+  lift(at || rest(), !!at && (mouse || at === $("redraw")) && e.pointerId === held);
 });
 $("pick").addEventListener("pointerup", e => {
   if (e.pointerId !== held) return;
-  const card = under(e);
+  const at = under(e), redraw = at === $("redraw");
   held = null;
-  const took = card && choose([...$("cards").children].indexOf(card));
-  lift((took || e.pointerType === "mouse") && card ? card : rest());
+  const took = at && !redraw && choose([...$("cards").children].indexOf(at));
+  lift((took || e.pointerType === "mouse") && at ? at : rest());
+  if (!redraw) return;
+  at.click();
+  slid = performance.now();
 });
 $("cards").addEventListener("focusin", e => { if (undecided()) lift(e.target.closest(".card")); });
 for (const t of ["pointercancel", "pointerleave"]) $("pick").addEventListener(t, e => {
@@ -2396,7 +2407,7 @@ addEventListener("pointerdown", e => {
   document.body.classList.remove("tab");
   use(e.pointerType === "mouse" ? "keys" : "touch");
   slid = 0;
-  if (grip || e.button || e.target.closest("input,.relics") || !e.target.closest("button,.panel") || e.target.closest("#pick") && !e.target.closest("#redraw")) return;
+  if (grip || e.button || e.target.closest("#pick,input,.relics") || !e.target.closest("button,.panel")) return;
   grip = { id: e.pointerId, from: e.target.closest("button"), x: e.clientX, y: e.clientY, on: null, list: [...document.querySelectorAll("button:not(.card)")].filter(reachable) };
   slide(e);
 });
@@ -3287,10 +3298,11 @@ $("digits").onfocus = () => { if (page === "room") { $("back").onclick(); $("joi
 const tail = () => { const end = pin.length; if (document.activeElement === $("digits") && $("digits").selectionStart !== end) $("digits").setSelectionRange(end, end); };
 for (const t of ["focus", "click", "keydown"]) $("digits").addEventListener(t, tail);
 document.addEventListener("selectionchange", tail);
-$("digits").onblur = () => scrollTo(0, 0);
+$("digits").onblur = () => { scrollTo(0, 0); dodge(); };
+visualViewport.addEventListener("resize", dodge);
 $("back").onclick = () => {
   if (page === "room") keep("room", "");
-  if (page === "multi") tab("main"); else if (page === "code") tab("multi"); else menu(net.run ? "main" : "multi");
+  if (page === "multi") tab("main"); else if (page === "code") { $("digits").blur(); tab("multi"); } else menu(net.run ? "main" : "multi");
 };
 $("again").onclick = () => { if (gameMode === "solo") solo(); else if (net.code) room(net.code, net.guest, 2, 1); else quick(); };
 $("no").onclick = stay;
