@@ -302,12 +302,13 @@ svg.key{display:none;position:absolute;left:-.8rem;top:-.8rem;z-index:2;width:1.
 .pad #paused [value=stats]>.lb,.pad #end [value=endL]>.lb,.pad :is(#paused,#end):not(.duo) [value=relics]>.rb,.pad .duo [value=mateRelics]>.rb{display:block!important}
 #tip .key{display:inline-block;position:static;vertical-align:middle;margin:-.3rem .1rem}
 :is(.pad,.own),:is(.pad,.own) *{cursor:none!important}
+:root{--hand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cpath d='M-.12 4.12C-.27 3.13 .22 2.05 .87 1.28C1.5 .52 2.47-.13 3.46-.17C4.55-.21 5.6 .44 6.48 1.08C7.02 1.47 7.24 2.18 7.53 2.78C8.21 4.2 8.99 6.14 9.38 7.12C9.74 6.78 10.46 6.12 11.14 6.09C12.36 6.04 13.93 6.62 14.71 6.92C15.28 6.45 16.41 5.51 17.42 5.58C18.69 5.66 20.12 6.77 20.83 7.33C21.37 7.03 22.45 6.43 23.34 6.45C24.38 6.48 25.53 6.74 26.3 7.45C27.15 8.24 27.38 9.51 27.82 10.59C28.65 12.68 29.35 14.82 30.11 16.94C30.57 18.22 31.26 19.46 31.45 20.81C31.68 22.33 31.72 23.94 31.35 25.44C31 26.87 30.25 28.22 29.35 29.38C28.47 30.49 27.41 31.56 26.12 32.14C23.38 33.36 20.48 34.7 17.49 34.65C14.8 34.61 12.4 32.94 9.93 31.89C8.41 31.25 6.81 30.67 5.56 29.6C4.51 28.71 3.71 27.48 3.23 26.18C2.81 25.07 2.73 23.79 2.96 22.62C3.25 21.16 4.24 19.4 4.73 18.52C4.22 17.19 3.21 14.53 2.53 12.51C1.6 9.73 .31 7.02-.12 4.12Z'/%3E%3Cpath fill='%23ffc01a' d='M1.85 3.31C1.82 2.54 2.96 2.07 3.72 1.95C4.28 1.86 4.94 2.27 5.19 2.77C6.65 5.66 8.02 9.77 8.7 11.82C9.13 10.67 9.99 8.37 11.51 8.19C13.02 8.01 14.37 10.04 15.04 11.05C15.37 9.85 16.03 7.44 17.4 7.63C19.07 7.87 19.87 10.48 20.27 11.79C20.7 11 21.57 9.41 22.68 8.77C23.31 8.4 24.45 8.52 24.83 9.14C26.42 11.72 27.02 14.79 28.11 17.62C28.53 18.7 29.17 19.72 29.34 20.86C29.56 22.31 29.66 23.84 29.26 25.25C28.86 26.63 28 27.87 27.02 28.92C26.22 29.79 25.16 30.45 24.05 30.86C21.87 31.66 19.59 32.7 17.27 32.51C14.79 32.32 12.61 30.76 10.33 29.78C9.26 29.33 8.12 28.95 7.22 28.22C6.36 27.51 5.43 26.66 5.16 25.57C4.81 24.2 4.99 22.66 5.47 21.32C5.77 20.51 6.82 19.87 7.35 19.55C6.61 17.58 5.12 13.64 4.11 10.65C3.29 8.22 1.97 5.86 1.85 3.31Z'/%3E%3Cpath stroke='%23000' stroke-width='1.54' d='M7.8 7.27L11.06 16.16M13.84 7.78L16.07 14.18M20.03 8.29L21.3 12.45M5.58 17.86L7.9 23.06'/%3E%3C/svg%3E")}
 #mouse{position:fixed;inset:0 auto auto 0;width:36px;height:36px;z-index:9;pointer-events:none;transform-origin:0 0;will-change:transform}
 body:not(.own) #mouse,#mouse.idle{visibility:hidden}
 #mouse i{position:absolute;inset:0;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAADCklEQVR42s3XX2iWVRwH8M95nvfd+/pu72R/ZOnKlCzNMUKxIQTGgsqL/lCEqNlIVlqRFWRkpeVaSX9QWCRSF130R4nK6B910x/vupAuKgrJsjIjilpzTdRtnS58V1EOnM09/W4eOBwOH87znPP8vnArfsM+XOV/UPvyaYhVuRAxiEVZgw6e2ZTGtUtrYnUxROzHfKRZgfrPas7Fvdub4sM31EZEfIK2TEHfvtQU4wfT4r0ryiOoTzFrojHJPwce6iy76YpqpUJowQs4L1NQCGzoqLHikpJcah6eQFNmIJjWmHpkVdmS9kn5XBoW4TlMyQwEdeXEho6yi+YX4GJ0Y3JmIJgzPefV7joXtFbBamxFdWYgKBWDFx+oM/uMnMBSPIhiZiBobkzt7K63sKUqxe3YhHxmIJg7I6dnzWRTG5IUt2HZqUAlY5l8/py81zc1aG5MU2zDnWNdY1xBsGB23juPN2ioTUrYiM7xRJ3UQi0zcrpWlk1vSgtYi+syBYXAzVdW23rHZKfVp+fgSVydGQiShMVtRTdeVlLIhxo8ipbMQJBLWd9R9vz6OrnULLyP9sxAUJXjmguL7rm2LARTKq9vVmagkVq3vMbdy8pKxXAudp5s2zJuoFIx2LiyxvWXlgJasR2FzEBQyAfdnWVL2ifBXOzAzMxAUF+b2HF/nVWXV6vEqmfRcMIH5UQnfvjZUbv3DEpCkCakybGjf+z511hIgiTQOjOnuhgMHI4LKh/5z+MGennXYbds+dVPfb8PY7gynP5th8PxLk/xzwTz/bjt0P4fh921rW8Esx0fj5z4CipU/vq1FWBAiBEM4I1K1vvvoHc/OmJNT5+vfxgewn3owZFT2TGOCvr8myGrN/f58sBQRBcem4gm/7ig3XsGrXv6oK8ODA3gFWyZqBj0L1Bvf7S8u9feA0Mx8lSl5zmUCaj/ULSk6xdffDcEr1Uw/Zlk+109jXHe2fmRXL95LJfZeFfv1IY0Lm4rxDQR8d5EpdTR6u0QxBAcxZsTmeNHq4V4C8/g9KwxfwAXb75hr66ZFQAAAABJRU5ErkJggg==")}
-#mouse i+i,#studio span{background-image:url("data:image/png;base64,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")}
+#mouse i+i{background-image:url("data:image/png;base64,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")}
 #mouse.hand i:first-child,#mouse:not(.hand) i+i{opacity:0}
-@media(min-resolution:1.01dppx){#mouse i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cpath d='M-.11 3.79Q-.11-3.1 4.6 1.93L23.55 22.19Q27.79 26.72 21.59 26.61L12.44 26.44Q11.43 26.42 10.75 27.16L4.76 33.6Q-.12 38.84-.12 31.68Z'/%3E%3Cpath fill='%23ffc01a' d='M1.97 2.46Q1.97 1.85 2.39 2.3L22.85 24.11Q23.41 24.7 22.6 24.7L10.99 24.58Q10.73 24.58 10.56 24.76L2.18 33.53Q1.97 33.74 1.97 33.44Z'/%3E%3C/svg%3E")}#mouse i+i,#studio span{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cpath d='M-.12 4.12C-.27 3.13 .22 2.05 .87 1.28C1.5 .52 2.47-.13 3.46-.17C4.55-.21 5.6 .44 6.48 1.08C7.02 1.47 7.24 2.18 7.53 2.78C8.21 4.2 8.99 6.14 9.38 7.12C9.74 6.78 10.46 6.12 11.14 6.09C12.36 6.04 13.93 6.62 14.71 6.92C15.28 6.45 16.41 5.51 17.42 5.58C18.69 5.66 20.12 6.77 20.83 7.33C21.37 7.03 22.45 6.43 23.34 6.45C24.38 6.48 25.53 6.74 26.3 7.45C27.15 8.24 27.38 9.51 27.82 10.59C28.65 12.68 29.35 14.82 30.11 16.94C30.57 18.22 31.26 19.46 31.45 20.81C31.68 22.33 31.72 23.94 31.35 25.44C31 26.87 30.25 28.22 29.35 29.38C28.47 30.49 27.41 31.56 26.12 32.14C23.38 33.36 20.48 34.7 17.49 34.65C14.8 34.61 12.4 32.94 9.93 31.89C8.41 31.25 6.81 30.67 5.56 29.6C4.51 28.71 3.71 27.48 3.23 26.18C2.81 25.07 2.73 23.79 2.96 22.62C3.25 21.16 4.24 19.4 4.73 18.52C4.22 17.19 3.21 14.53 2.53 12.51C1.6 9.73 .31 7.02-.12 4.12Z'/%3E%3Cpath fill='%23ffc01a' d='M1.85 3.31C1.82 2.54 2.96 2.07 3.72 1.95C4.28 1.86 4.94 2.27 5.19 2.77C6.65 5.66 8.02 9.77 8.7 11.82C9.13 10.67 9.99 8.37 11.51 8.19C13.02 8.01 14.37 10.04 15.04 11.05C15.37 9.85 16.03 7.44 17.4 7.63C19.07 7.87 19.87 10.48 20.27 11.79C20.7 11 21.57 9.41 22.68 8.77C23.31 8.4 24.45 8.52 24.83 9.14C26.42 11.72 27.02 14.79 28.11 17.62C28.53 18.7 29.17 19.72 29.34 20.86C29.56 22.31 29.66 23.84 29.26 25.25C28.86 26.63 28 27.87 27.02 28.92C26.22 29.79 25.16 30.45 24.05 30.86C21.87 31.66 19.59 32.7 17.27 32.51C14.79 32.32 12.61 30.76 10.33 29.78C9.26 29.33 8.12 28.95 7.22 28.22C6.36 27.51 5.43 26.66 5.16 25.57C4.81 24.2 4.99 22.66 5.47 21.32C5.77 20.51 6.82 19.87 7.35 19.55C6.61 17.58 5.12 13.64 4.11 10.65C3.29 8.22 1.97 5.86 1.85 3.31Z'/%3E%3Cpath stroke='%23000' stroke-width='1.54' d='M7.8 7.27L11.06 16.16M13.84 7.78L16.07 14.18M20.03 8.29L21.3 12.45M5.58 17.86L7.9 23.06'/%3E%3C/svg%3E")}}
+@media(min-resolution:1.01dppx){#mouse i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cpath d='M-.11 3.79Q-.11-3.1 4.6 1.93L23.55 22.19Q27.79 26.72 21.59 26.61L12.44 26.44Q11.43 26.42 10.75 27.16L4.76 33.6Q-.12 38.84-.12 31.68Z'/%3E%3Cpath fill='%23ffc01a' d='M1.97 2.46Q1.97 1.85 2.39 2.3L22.85 24.11Q23.41 24.7 22.6 24.7L10.99 24.58Q10.73 24.58 10.56 24.76L2.18 33.53Q1.97 33.74 1.97 33.44Z'/%3E%3C/svg%3E")}#mouse i+i{background-image:var(--hand)}}
 #lost{color:var(--bad)}
 #lost:not([hidden])~*{display:none!important}
 :is(#paused,#settings):not([hidden])~#pick{visibility:hidden}
@@ -443,7 +444,7 @@ i.old{position:absolute;outline:2px solid #111}
 @keyframes dots{0%{clip-path:inset(-6px 100% -6px -6px)}25%{clip-path:inset(-6px calc(66.7% - var(--a)) -6px -6px)}50%{clip-path:inset(-6px calc(33.3% - var(--a)) -6px -6px)}75%{clip-path:inset(-6px)}}
 @property --hole{syntax:"<length>";inherits:false;initial-value:0px}
 #studio{--hole:-9vmax;--hit:.13s;position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#151515;transition:--hole .6s cubic-bezier(.5,0,.8,.6)}
-#studio.gone{--hole:75vmax;-webkit-mask:radial-gradient(circle,#0000 var(--hole),#000 calc(var(--hole) + 9vmax));mask:radial-gradient(circle,#0000 var(--hole),#000 calc(var(--hole) + 9vmax))}
+#studio.gone{--hole:80vmax;-webkit-mask:radial-gradient(circle at var(--eye),#0000 var(--hole),#000 calc(var(--hole) + 9vmax));mask:radial-gradient(circle at var(--eye),#0000 var(--hole),#000 calc(var(--hole) + 9vmax))}
 #studio div{position:relative;line-height:1;text-align:center;transition:opacity .18s,scale .25s}
 #studio.shot div{animation:jolt .42s var(--hit)}
 #studio.gone div{opacity:0;scale:1.25}
@@ -476,12 +477,20 @@ i.old{position:absolute;outline:2px solid #111}
 @keyframes burst{from{scale:.35;rotate:12deg;opacity:1}to{scale:1.25;rotate:0deg;opacity:0}}
 @keyframes land{from{opacity:0;translate:0 -1.3em;scale:1 1.5}}
 @keyframes jolt{12%{transform:translate(-20px,4px) rotate(-1.6deg) scale(1.05)}34%{transform:translate(11px,-3px) rotate(.9deg) scale(1.01)}58%{transform:translate(-6px,1px) rotate(-.4deg)}80%{transform:translateX(2px)}}
-#studio span{position:absolute;top:calc(min(6rem,13vw) + 26px);left:calc(50% - 8px);width:36px;height:36px;opacity:0;transition:opacity .25s}
-#studio.locked:not(.shot) span{opacity:1;animation:poke 1s .1s infinite}
-#studio span::before{content:"";position:absolute;left:-14px;top:-15px;width:34px;height:34px;border:3px solid #fff;border-radius:50%;opacity:0}
-#studio.locked span::before{animation:ripple 1s .1s infinite}
-@keyframes poke{from,60%,to{translate:3px 5px}25%{translate:0}}
-@keyframes ripple{from,24%{scale:.2;opacity:0}25%{opacity:.9}80%,to{scale:1;opacity:0}}
+#studio span{position:absolute;top:1.5em;left:50%;font-size:min(6rem,13vw);opacity:0;transition:opacity .2s}
+#studio.locked:not(.shot) span{opacity:1}
+#studio span::before{content:"";position:absolute;inset:-.45em;border:.09em solid #fff;border-radius:50%;opacity:0}
+#studio span::after{content:"";position:absolute;left:-.12em;top:-.03em;width:.7em;height:.7em;background:var(--hand) 0 0/100%;transform-origin:17% 5%}
+#studio.locked span::before{animation:ripple 1.3s infinite}
+#studio.locked span::after{animation:poke 1.3s infinite}
+#studio.tapped span{animation:push .34s forwards}
+#studio.tapped span::before{animation:ring .34s ease-out}
+#studio.tapped span::after{animation:jab .34s}
+@keyframes poke{from,to{translate:.17em .22em}30%{translate:0;scale:1}38%{translate:0;scale:.8}52%{translate:0;scale:1}84%{translate:.17em .22em}}
+@keyframes ripple{from,36%{scale:.3;opacity:0}37%{opacity:1}80%,to{scale:1;opacity:0}}
+@keyframes push{from,45%{opacity:1}to{opacity:0}}
+@keyframes jab{from{translate:var(--at);scale:var(--size)}35%{translate:0;scale:.7}to{translate:0}}
+@keyframes ring{from{opacity:1;scale:.3}to{opacity:0;scale:1.9}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 <style>:root{--ust:env(safe-area-inset-top)}#clock{display:none}@supports(-webkit-touch-callout:none){@media (display-mode:standalone),(display-mode:fullscreen){:root{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}html:root,:root body{overflow:visible}#clock{display:block;position:fixed;inset:0 0 auto;height:11px;z-index:2147483647;pointer-events:none;background-color:#151515;-webkit-background-clip:text;background-clip:text}@media(min-height:481px){:root{--ust:clamp(-6px,env(safe-area-inset-top)*99 - 6px,env(safe-area-inset-top) + 11px)}}}}</style>
@@ -2753,7 +2762,7 @@ const spelled = (text, end = "") => [...text].map((c, i) => `<s style="--i:${i}"
 let act = 0, cue = 0, waits = 22, shot = 0;
 function listen() {
   const open = audio.ctx?.state === "running";
-  if (!waits-- || !audio.volume || (open ? audio.bank[act ? LOGO : LETTER] : !act)) { waits = 22; unveil(); return; }
+  if (!audio.volume || (open ? audio.bank[act ? LOGO : LETTER] : !act) || (open || using !== "touch") && !waits--) { waits = 22; unveil(); return; }
   studio.classList.toggle("locked", !open);
   cue = setTimeout(listen, act ? 100 : 20);
 }
@@ -2773,7 +2782,9 @@ function unveil() {
     cue = setTimeout(unveil, 1100);
   }
   if (act === 3) {
+    const [x, y] = view(Float32Array, g.hero(), 2), r = canvas.clientWidth / canvas.width;
     invited();
+    studio.style.setProperty("--eye", `${x * r}px ${y * r}px`);
     studio.classList.add("gone");
     audio.play(WHIFF, g.level(WHIFF));
     setTimeout(() => studio.remove(), 600);
@@ -2790,7 +2801,17 @@ function swell(now) {
     pen.fill();
   }
 }
-const skip = () => { if (act === 1) Promise.race([audio.wake(), new Promise(done => setTimeout(done, 300))]).then(() => { if (act === 1) unveil(); }); };
+const skip = () => {
+  if (act !== 1) return;
+  clearTimeout(cue);
+  if (studio.matches(".locked")) {
+    const hand = studio.querySelector("span"), now = getComputedStyle(hand, "::after");
+    hand.style.setProperty("--at", now.translate);
+    hand.style.setProperty("--size", now.scale);
+    studio.classList.add("tapped");
+  }
+  Promise.race([audio.wake(), new Promise(done => setTimeout(done, 300))]).then(() => { if (act === 1) unveil(); });
+};
 studio.onpointerup = skip;
 const moods = new Map();
 const mood = b => moods.get(b) || moods.set(b, { keen: 0, press: 0, speed: 0, said: "", parts: [] }).get(b);
