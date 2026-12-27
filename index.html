@@ -445,7 +445,8 @@ i.old{position:absolute;outline:2px solid #111}
 @media(max-height:300px){.art{height:3.5rem}#settings #keymap{--cap:1rem;row-gap:2px}#settings #keymap button{min-height:1.45rem}}
 @media(min-width:640px) and (min-height:481px){h1{margin-top:16px}}
 @media(min-width:1280px) and (min-height:900px){:root{--s:.875rem}}
-.wait{translate:-.75em;white-space:nowrap;font-size:min(var(--m),(100vw - 48px)/(var(--n) + 2))}
+.wait,.parted{white-space:nowrap;font-size:min(var(--m),(100vw - 48px)/(var(--n) + 2))}
+.wait{translate:-.75em}
 .wait::after{content:"...";position:absolute;letter-spacing:-.5em;animation:dots 1.6s step-end infinite}
 @keyframes dots{0%{clip-path:inset(-6px 100% -6px -6px)}25%{clip-path:inset(-6px calc(66.7% - var(--a)) -6px -6px)}50%{clip-path:inset(-6px calc(33.3% - var(--a)) -6px -6px)}75%{clip-path:inset(-6px)}}
 @property --hole{syntax:"<length>";inherits:false;initial-value:0px}
@@ -2942,6 +2943,7 @@ function steer() {
 const GREET = 3000;
 function announce(el, text) {
   if (el.textContent !== text) sized(el, text);
+  el.classList.toggle("parted", text === words.gone);
   el.classList.toggle("wait", [words.waiting, words.seek, words.hunt, words.link, words.renew].includes(text));
 }
 const net = {
