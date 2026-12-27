@@ -563,7 +563,7 @@ i.old{position:absolute;outline:2px solid #111}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.318</span>
+<span id="build" class="o">v0.319</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -1689,9 +1689,8 @@ function choose(k) {
 }
 const hand = () => [...$("cards").children, $("redraw")].filter(b => !b.hidden);
 function take(b) {
-  if (b !== $("redraw")) choose([...$("cards").children].indexOf(b));
-  else if (b.classList.contains("poor")) nope(b);
-  else if (able()) g.redraw();
+  if (b === $("redraw")) b.click();
+  else choose([...$("cards").children].indexOf(b));
 }
 const dealtNow = () => [0, 1, 2].map(k => [g.cardKind(k), g.cardRank(k)]).join();
 function card(k) {
@@ -1865,7 +1864,7 @@ function exit() {
   if (box.hidden) loosen(box);
   else hang(box, g.gateSpot(), false);
 }
-$("redraw").addEventListener("click", () => take($("redraw")));
+$("redraw").addEventListener("click", () => { if (able()) g.redraw(); });
 $("buyIt").addEventListener("click", () => { const k = g.ware(); if (k >= 0) g.buyWare(k); });
 $("campYes").addEventListener("click", () => g.leave());
 $("campNo").addEventListener("click", () => g.stay());
@@ -2958,7 +2957,7 @@ const skip = () => {
 studio.onpointerup = skip;
 const moods = new Map();
 const mood = b => moods.get(b) || moods.set(b, { keen: 0, press: 0, speed: 0, said: "", parts: [] }).get(b);
-const keen = b => b.classList.contains("press") || (using === "pad" ? b === document.activeElement : document.body.classList.contains("tab") ? b.matches(":focus-visible") : using === "keys" && b.matches(":hover"));
+const keen = b => b.matches(".press,.lift") || (using === "pad" ? b === document.activeElement : document.body.classList.contains("tab") ? b.matches(":focus-visible") : using === "keys" && b.matches(":hover"));
 function unspell(m) {
   for (const [wrap, text] of m.parts) if (wrap.isConnected) wrap.replaceWith(text);
   m.parts = [];
@@ -2978,7 +2977,7 @@ function spell(b, m) {
 }
 const pressing = document.getElementsByClassName("press");
 function thrill(now, dt) {
-  const near = using === "keys" ? document.querySelectorAll("button:is(:hover,:focus,.press)") : [...pressing, document.activeElement];
+  const near = using === "keys" ? document.querySelectorAll("button:is(:hover,:focus,.press,.lift)") : [...pressing, lifted, document.activeElement];
   for (const b of near) if (b?.matches("button:not(.card,:disabled)") && keen(b)) mood(b);
   for (const [b, m] of moods) {
     const goal = b.classList.contains("press") ? 1 : 0, hot = !calm.matches && !b.disabled && keen(b);
