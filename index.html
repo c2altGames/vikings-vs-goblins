@@ -1874,7 +1874,7 @@ function banter(now) {
   if (!$("signs").hidden && (!open || now > hush)) chat(false);
   if ($("talk").disabled !== mute) $("talk").disabled = mute;
   if (mute) $("talk").style.setProperty("--full", `${100 - 100 * left}%`);
-  else if (breath > 0 && breath < .1 && open) stir($("talk"), [{ background: "#fff2" }, { offset: .25, background: "#fff" }, { offset: .4, background: "#fff" }, { background: "#fff0" }], { duration: 600, pseudoElement: "::after" });
+  else if (breath > 0 && breath < .1 && open) stir($("talk"), [{ background: "#fff2" }, { offset: .3, background: "#fff6" }, { background: "#fff0" }], { duration: 260, pseudoElement: "::after" });
   breath = left;
   if ($("talk").hidden === open) { $("talk").hidden = !open; roof(); }
   for (const [i, b] of [...$("cries").children].entries()) {
