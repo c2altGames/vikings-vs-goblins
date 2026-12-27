@@ -127,6 +127,8 @@ body:has(:is(#paused,#settings):not([hidden])) #campN{visibility:hidden}
 #buyIt{white-space:nowrap}
 #settings li+li{border-top:2px solid var(--rule);padding-top:var(--gap)}
 #settings .icon{display:flex}
+#options,#options li{position:relative}
+#options li::after{content:"";position:absolute;z-index:-1;inset:var(--rim);border:3px solid var(--gold);border-radius:var(--bend);background:#ffd24a1c;display:none}
 .row,.flip{width:100%;min-height:var(--low);margin:-4px 0;padding:0;display:flex;align-items:center;gap:.75rem;border:0;outline:0;background:none;color:inherit;font-size:inherit;box-shadow:none}
 .row em{display:flex;align-items:center;gap:.5rem}
 #toTongues{font-size:min(1em,(100cqw - 6rem)/var(--n))}
@@ -226,6 +228,11 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 #pin i.one{padding-left:0}
 #pin i:not(:empty){border-color:#fff}
 #pin i.next{border-color:var(--go)}
+#pin .over{border-color:var(--gold)}
+:is(#digits:focus~#room,.pad #room) .next{position:relative;border-color:var(--gold);box-shadow:var(--lit)}
+:is(#digits:focus~#room,.pad #room) .next:empty::after{content:"";position:absolute;inset:22% calc(50% - .065em);background:var(--gold);animation:caret 1.06s step-end infinite}
+#digits:focus~#room .next:not(:empty){background:var(--gold);color:#111;text-shadow:none;-webkit-text-stroke:0}
+@keyframes caret{50%{opacity:0}}
 #pin.lost{animation:shiver .43s}
 #pin.lost i{animation:blush 1.1s}
 @keyframes shiver{14%{translate:-13px}28%{translate:12px}42%{translate:-10px}56%{translate:8px}70%{translate:-5px}84%{translate:3px}}
@@ -273,7 +280,9 @@ body:not(.pad,.tab) :is(.modes,#keymap,#tongues,#signs) button:hover{transform:s
 body:not(.pad,.tab) #sheets :hover svg{transform:scale(1.2)}
 body:not(.pad,.tab) #sheets :hover .glyph{opacity:1}
 body:not(.pad,.tab) #sheets :hover{border-color:var(--gold)}
-body:not(.pad,.tab) button:is(.flip,.row):hover{transform:none;filter:none;outline:3px solid var(--gold);border-radius:8px;box-shadow:none;background:#ffffff1f}
+body:not(.pad,.tab) button:is(.flip,.row):hover{transform:none;filter:none;box-shadow:none}
+body:not(.pad,.tab) #options li:has(>button:hover){z-index:1}
+body:not(.pad,.tab) #options li:has(>button:hover)::after{display:block}
 body:not(.pad,.tab) :is(.modes,#tongues) button[aria-pressed=true]:hover{filter:brightness(1.12)}
 body:not(.pad,.tab) :is(#pause,#gear,#talk,#door,#clip):hover{transform:none;background:var(--rule)}
 body:not(.pad,.tab) #saved:has(#carry:hover){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
@@ -284,7 +293,9 @@ body:not(.pad,.tab) .dial:hover::-moz-range-track{border-color:var(--gold);box-s
 }
 .pad button:not(.card):is(:focus,.lift),.tab button:not(.card):is(:focus-visible,.lift){transform:translateY(3px) scale(1.04);filter:brightness(1.12);border-color:var(--gold);box-shadow:var(--lit)}
 .pad :is(.modes,#keymap,#tongues,#signs) button:focus,.tab :is(.modes,#keymap,#tongues,#signs) button:focus-visible{transform:scale(1.04);border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);filter:brightness(1.4)}
-.pad button:is(.flip,.row):focus,.tab button:is(.flip,.row):focus-visible{transform:none;filter:none;outline:3px solid var(--gold);border-radius:8px;box-shadow:none;background:#ffffff1f}
+.pad button:is(.flip,.row):focus,.tab button:is(.flip,.row):focus-visible{transform:none;filter:none;box-shadow:none}
+:is(.pad #options li:has(>button:focus),.tab #options li:has(>button:focus-visible)){z-index:1}
+:is(.pad #options li:has(>button:focus),.tab #options li:has(>button:focus-visible))::after{display:block}
 .pad :is(.modes,#tongues) button[aria-pressed=true]:focus,.tab :is(.modes,#tongues) button[aria-pressed=true]:focus-visible{filter:brightness(1.12)}
 .pad :is(#pause,#gear,#talk,#door,#clip):focus,.tab :is(#pause,#gear,#talk,#door,#clip):focus-visible{transform:none;background:var(--rule)}
 .pad #saved:has(#carry:focus),.tab #saved:has(#carry:focus-visible){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
@@ -550,7 +561,7 @@ i.old{position:absolute;outline:2px solid #111}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.313</span>
+<span id="build" class="o">v0.314</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -1464,30 +1475,46 @@ function ask(key, then) {
   $("no").focus();
 }
 const NOTE = { main: "stop", seek: "seek", room: "waiting" };
-let page = "main", shelf = "solo", pin = "", spun = 0, filled = 0;
+let page = "main", shelf = "solo", pin = ["", "", "", ""], shownPin = pin, spot = 0, spun = 0;
+const BOXES = [...$("pin").querySelectorAll("i")], LURE = "-";
 function slots() {
-  const typed = page === "room" ? net.code : pin, from = page === "room" && (net.own === 1 || filled < 3) ? 4 : filled;
-  $("pin").querySelectorAll("i").forEach((box, i) => {
-    const next = page === "code" && i === pin.length;
+  const here = page === "code", typed = page === "room" ? [...net.code] : pin, fresh = BOXES.map((_, i) => typed[i] && typed[i] !== shownPin[i]), one = here || net.own !== 1 && fresh.filter(Boolean).length === 1;
+  BOXES.forEach((box, i) => {
+    const next = here && i === spot;
     box.textContent = typed[i] || (next && using === "pad" ? spun : "");
     box.classList.toggle("next", next);
     box.classList.toggle("one", box.textContent === "1");
-    if (typed[i] && i >= from && !calm.matches) box.animate([{}, { offset: .35, transform: "translateY(-11px) scale(1.16)" }, { offset: .7, transform: "translateY(2px) scale(1.06,.9)" }, {}], { duration: 240, easing: "ease-out" });
+    if (fresh[i] && one && !calm.matches) box.animate([{}, { offset: .35, transform: "translateY(-11px) scale(1.16)" }, { offset: .7, transform: "translateY(2px) scale(1.06,.9)" }, {}], { duration: 240, easing: "ease-out" });
   });
-  filled = typed.length;
+  shownPin = [...typed];
 }
-function type(text) {
-  const had = pin.length;
-  $("digits").value = pin = text.replace(/\D/g, "").slice(0, 4);
-  if (pin.length > had) drip(pin.length - 1);
+function wipePin() {
+  pin = ["", "", "", ""];
+  spot = spun = 0;
+  $("digits").value = LURE;
+  slots();
+}
+function write(text) {
+  if (text.length > 3) spot = 0;
+  for (const d of text.slice(0, 4)) {
+    pin[spot] = d;
+    drip(spot);
+    spot = spot < 3 ? spot + 1 : Math.max(pin.indexOf(""), 0);
+  }
   spun = 0;
-  if (pin.length < 4) { slots(); return; }
+  if (pin.includes("")) { slots(); return; }
   $("digits").blur();
-  knock(pin);
+  knock(pin.join(""));
+}
+function rub() {
+  if (!pin[spot] && spot) spot--;
+  pin[spot] = "";
+  spun = 0;
+  slots();
 }
 function tune(way) {
-  if (way === "left") type(pin.slice(0, -1));
-  else if (way === "right") type(pin + spun);
+  if (way === "left") rub();
+  else if (way === "right") write(`${spun}`);
   else { spun = (spun + 10 - WAY[way][1]) % 10; slots(); }
 }
 function tab(name) {
@@ -2182,6 +2209,16 @@ function settings() {
   $("done").focus();
   enterFull();
 }
+new ResizeObserver(() => {
+  const box = $("options"), rows = [...box.children].filter(li => li.offsetWidth), right = li => li.offsetLeft + li.offsetWidth, foot = li => li.offsetTop + li.offsetHeight;
+  const wide = Math.min(...rows.map(li => li.offsetLeft)), far = Math.max(...rows.map(right)), style = getComputedStyle(box), side = parseFloat(style.paddingLeft) + box.clientLeft, half = parseFloat(style.columnGap) / 2, end = box.offsetHeight - box.clientTop, low = Math.max(...rows.map(foot));
+  for (const li of rows) {
+    const next = rows.filter(q => q.offsetLeft === li.offsetLeft && q.offsetTop > li.offsetTop)[0], first = !li.clientTop, final = low - foot(li) < 2, left = li.offsetLeft - wide < 2, last = far - right(li) < 2;
+    const up = first ? li.offsetTop + box.clientTop : li.clientTop, below = next ? next.offsetTop + next.clientTop - foot(li) : final ? end - foot(li) : parseFloat(style.rowGap) + li.clientTop;
+    li.style.setProperty("--rim", `${-up}px ${-(last ? side : half)}px ${-below}px ${-(left ? side : half)}px`);
+    li.style.setProperty("--bend", [first && left, first && last, final && last, final && left].map(on => on ? "10px" : "0").join(" "));
+  }
+}).observe($("options"));
 function done() {
   if (leaf !== "options") {
     const from = leaf === "keymap" ? "toKeys" : "toTongues";
@@ -2600,7 +2637,7 @@ addEventListener("keydown", e => {
   if (mode === "menu" && page === "code" && $("settings").hidden && /^(\d|Backspace)$/.test(e.key)) {
     e.preventDefault();
     $("digits").focus({ preventScroll: true });
-    type(e.key === "Backspace" ? pin.slice(0, -1) : pin + e.key);
+    if (e.key === "Backspace") rub(); else write(e.key);
     return;
   }
   const action = actionOf(e.code), card = ["one", "two", "three"].indexOf(action);
@@ -2696,9 +2733,9 @@ function branded(id) {
 const DPAD = { up: 12, down: 13, left: 14, right: 15 };
 const WAY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 let padWas = {}, pushed = new Set(), padDir = null, padNext = 0, padMove = [0, 0], padHeld = null, padAt = -1;
-const targets = () => [...document.querySelectorAll("button:not(.card),.dial")].filter(reachable);
-function nearest(list, from, way) {
-  const [dx, dy] = WAY[way], a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+const targets = () => [...($("settings").hidden ? document : $("settings")).querySelectorAll("button:not(.card),.dial")].filter(reachable);
+function nearest(list, from, way, lap = 0) {
+  const [dx, dy] = WAY[way], a = from.getBoundingClientRect(), ax = a.left + a.width / 2 - dx * lap, ay = a.top + a.height / 2 - dy * lap;
   let best = null, score = Infinity;
   for (const b of list) {
     const r = b.getBoundingClientRect(), x = r.left + r.width / 2 - ax, y = r.top + r.height / 2 - ay, along = x * dx + y * dy;
@@ -2707,6 +2744,10 @@ function nearest(list, from, way) {
     if (s < score) { score = s; best = b; }
   }
   return best;
+}
+function around(from, way) {
+  const a = from.getBoundingClientRect(), beside = b => { const r = b.getBoundingClientRect(); return Math.min(r.bottom, a.bottom) - Math.max(r.top, a.top) > Math.min(r.height, a.height) / 2; };
+  return nearest(targets().filter(b => beside(b) === !!WAY[way][0]), from, way, 1e4);
 }
 function picking() { return mode === "play" && !paused && !$("pick").hidden && undecided(); }
 function navigating() { return mode !== "play" || paused; }
@@ -2737,12 +2778,15 @@ function roam(way) {
   if (!at) return;
   if (at !== was) { hum(); return; }
   if (at.matches(".dial") && WAY[way][0]) { turn(at.id, Math.min(Math.max(DIALS[at.id] + 5 * WAY[way][0], 0), 100)); return; }
-  const next = nearest(targets(), at, way), list = relicsShown(), below = b => b.getBoundingClientRect().top > list.getBoundingClientRect().top;
+  let next = nearest(targets(), at, way);
+  const list = relicsShown(), below = b => b.getBoundingClientRect().top > list.getBoundingClientRect().top;
   if (list && WAY[way][1] && (!next || below(at) !== below(next))) {
     const top = list.scrollTop;
     list.scrollTop += WAY[way][1] * list.clientHeight / 2;
     if (list.scrollTop !== top) return;
   }
+  if ((way === "down" || at === $("back") && way === "up") && mode === "menu" && page === "code" && $("settings").hidden && $("ask").hidden) next = $("digits");
+  next ||= around(at, way);
   if (next) { hum(); next.focus({ preventScroll: true }); }
 }
 function unplugged() {
@@ -3428,8 +3472,8 @@ $("multi").onclick = () => tab("multi");
 $("quick").onclick = quick;
 $("host").onclick = () => room(`${seed() % 10000}`.padStart(4, "0"), 0, 1);
 $("join").onclick = () => {
-  type("");
   tab("code");
+  wipePin();
 };
 $("set").onclick = () => net.nod(+!net.ok);
 let clipped = 0;
@@ -3442,9 +3486,25 @@ $("clip").onclick = async () => {
 $("copy").onclick = invite;
 if (APPLE_TOUCH && matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches) $("copy").dataset.on = "";
 $("bot").onclick = () => net.lend(net.save);
-$("digits").oninput = () => type($("digits").value);
+$("digits").oninput = () => {
+  const text = $("digits").value, typed = text.replace(/\D/g, "");
+  $("digits").value = LURE;
+  if (typed) write(typed); else if (!text) rub();
+};
 $("digits").onfocus = () => { if (page === "room") { $("back").onclick(); $("join").onclick(); } };
-const tail = () => { const end = pin.length; if (document.activeElement === $("digits") && $("digits").selectionStart !== end) $("digits").setSelectionRange(end, end); };
+$("digits").onkeydown = e => {
+  const [side, down] = /^\d$/.test(e.key) ? [] : WAY[actionOf(e.code)] || [];
+  if (!side && !down) return;
+  e.preventDefault();
+  hum();
+  if (down) { document.body.classList.add("tab"); $(down > 0 ? "back" : "gear").focus({ preventScroll: true }); return; }
+  spot = Math.min(Math.max(spot + side, 0), 3);
+  slots();
+};
+const boxAt = e => BOXES.findIndex(b => covers(b, e, 6));
+$("digits").onpointerdown = e => { if (boxAt(e) >= 0) { spot = boxAt(e); slots(); } };
+for (const t of ["pointermove", "pointerleave"]) $("digits").addEventListener(t, e => BOXES.forEach((b, i) => b.classList.toggle("over", e.pointerType === "mouse" && t === "pointermove" && page === "code" && boxAt(e) === i)));
+const tail = () => { const end = $("digits").value.length; if (document.activeElement === $("digits") && $("digits").selectionStart !== end) $("digits").setSelectionRange(end, end); };
 for (const t of ["focus", "click", "keydown"]) $("digits").addEventListener(t, tail);
 document.addEventListener("selectionchange", tail);
 $("digits").onblur = () => scrollTo(0, 0);
