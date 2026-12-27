@@ -169,8 +169,6 @@ body:has(:is(#paused,#settings):not([hidden])) #campN{visibility:hidden}
 #call.camp:has(.on){grid-template-rows:1fr auto;transition-delay:0s}
 #campN{font-size:var(--s)}
 #campN{position:fixed;left:16px;top:var(--purse)}
-#campN.late{color:#ff4a3d;animation:warn .5s ease-in-out infinite alternate}
-@keyframes warn{from,20%{color:#fff}80%,to{color:#ff4a3d}}
 #say{font-size:min(var(--l),(100vw - 32px)/14)}
 #say.long{font-size:var(--m)}
 #say{min-height:0;opacity:0;transition:opacity .3s}
@@ -260,7 +258,9 @@ button *{pointer-events:none}
 button:not(.card){--dip:4px;--sink:.1;translate:0 calc(var(--p,0)*var(--dip));scale:calc(1 - var(--p,0)*var(--sink))}
 button:is(.row,.flip){--dip:2px;--sink:.05}
 button:is(#pause,#gear,#talk,#door){--dip:2px;--sink:.16}
-#sheets button{--sink:.14;translate:none;transform-origin:50% 100%}
+#sheets button{translate:none;scale:none}
+#sheets button svg{scale:calc(1 - var(--p,0)*.2)}
+#sheets .press{filter:none!important}
 s{position:relative;text-decoration:none}
 button.press:not(.card){filter:brightness(.78)!important;transition-duration:.06s}
 :is(.acts,.box,#foot) .press:not(#saved *){transform:translateY(3px)!important;box-shadow:0 0 0 2px #111!important}
@@ -1823,8 +1823,8 @@ function visit() {
   hide("campN", !timed);
   const left = timed ? g.campLeft() : 0, away = timed ? word("away", left) : "";
   if ($("campN").textContent !== away) {
-    $("campN").classList.toggle("late", left <= 10);
     $("campN").textContent = away;
+    if (left && left <= 10) $("campN").animate([{ color: "#ff4a3d" }, { offset: .6, color: "#ff4a3d" }, {}], 800);
     $("campN").style.setProperty("--purse", $("hud").firstElementChild.getBoundingClientRect().bottom + 8 + "px");
   }
   if (now === 2 && camp !== 2) {
