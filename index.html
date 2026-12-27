@@ -53,8 +53,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #paused:not([hidden])~:is(#pause,#gear){z-index:3}
 body:has(#settings:not([hidden])) :is(#pause,#gear){z-index:5}
 #paused:not([hidden])~#pause,#gear:has(~#settings:not([hidden])){background:var(--rule)}
-#pause b{width:calc(var(--knob)*.39);height:calc(var(--knob)*.39);background:#fff;clip-path:polygon(0 0,33.3% 0,33.3% 50%,66.7% 50%,66.7% 0,100% 0,100% 100%,66.7% 100%,66.7% 50%,33.3% 50%,33.3% 100%,0 100%);transition:clip-path .26s cubic-bezier(.4,0,.2,1),transform .26s cubic-bezier(.4,0,.2,1)}
-#paused:not([hidden])~#pause b{clip-path:polygon(0 0,50% 25%,50% 50%,50% 50%,50% 25%,100% 50%,100% 50%,50% 75%,50% 50%,50% 50%,50% 75%,0 100%);transform:translateX(8%) scale(1.1,1.24)}
+#pause b{width:calc(var(--knob)*.39);height:calc(var(--knob)*.39);background:#fff;clip-path:polygon(0 0,33.3% 0,33.3% 50%,66.7% 50%,66.7% 0,100% 0,100% 100%,66.7% 100%,66.7% 50%,33.3% 50%,33.3% 100%,0 100%)}
+#paused:not([hidden])~#pause b{clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(8%) scale(1.1,1.24)}
 #paused,#settings,#end,#ask{z-index:2;justify-content:center;gap:24px;background:#151515b8}
 #settings,#ask{z-index:4}
 :is(#paused,#settings,#end) h2{margin:0;font-size:min(var(--head,var(--xl)),(100vw - var(--used,48px))/max(13,var(--n,13)))}
@@ -79,7 +79,7 @@ body:has(:is(#paused,#settings):not([hidden])) #campN{visibility:hidden}
 #sheets button{position:relative;flex:0 1 4.25rem;height:var(--tab);min-height:0;padding:0;display:grid;place-items:center;border-color:var(--dim);border-width:3px 3px 0;border-radius:10px 10px 0 0;outline:0;background:var(--deep);color:var(--me);box-shadow:0 -2px #111,2px 0 #111,-2px 0 #111,1px -1px #111,-1px -1px #111;transform:none;filter:none}
 #sheets .mate{color:var(--mate)}
 #sheets button:not(.mate)+.mate{margin-left:auto}
-#sheets [aria-pressed=true]{height:calc(var(--tab) + 6px);border-color:#fff;background:var(--pane)}
+#sheets [aria-pressed=true]{height:calc(var(--tab) + 6px);padding-top:6px;border-color:#fff;background:var(--pane)}
 #sheets [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -3px;height:3px;background:inherit}
 #sheets svg{width:2rem;height:2rem;transition:transform .2s cubic-bezier(.2,2.2,.4,1)}
 #sheets [aria-pressed=false]:not(.press) .glyph{opacity:.35}
@@ -158,18 +158,19 @@ body:has(:is(#paused,#settings):not([hidden])) #campN{visibility:hidden}
 .modes{width:100%;display:flex;gap:6px;font-size:min(var(--s),(100cqw - 64px)/var(--n))}
 .modes button{flex:auto;min-height:var(--low);padding:0 2px;border-color:var(--dim);border-radius:8px;outline:0;background:var(--deep);color:var(--soft);font-size:inherit;box-shadow:none}
 .modes [aria-pressed=true]{border-color:#fff;background:var(--go);color:#111}
-.flip i{width:3.5rem;height:1.75rem;margin-left:auto;padding:2px;border:3px solid #fff;border-radius:8px;background:var(--deep);transition:background .24s}
-.flip i::before{content:"";display:block;width:1.25rem;height:100%;border-radius:4px;background:#fff;transition:transform .12s}
+.flip i{position:relative;width:3.5rem;height:1.75rem;margin-left:auto;border:3px solid #fff;border-radius:8px;background:var(--deep);transition:background .24s}
+.flip i::before{content:"";position:absolute;inset:2px calc(100% - 2px - 1.25rem) 2px 2px;border-radius:4px;background:#fff}
 .flip[aria-checked=true] i{background:var(--go)}
-.flip[aria-checked=true] i::before{transform:translateX(calc(2.25rem - 10px))}
+.flip[aria-checked=true] i::before{inset:2px 2px 2px calc(100% - 2px - 1.25rem)}
 #book i{margin-left:.5em;font-style:normal;color:var(--good)}
 #book .same{color:var(--soft)}
 #call{position:absolute;inset:max(22%,calc(var(--ust) + 10.5rem)) 16px auto;text-align:center;pointer-events:none}
 #call.camp{top:var(--under);display:grid;grid-template-rows:0fr auto;transition:grid-template-rows .3s .3s}
 #call.camp:has(.on){grid-template-rows:1fr auto;transition-delay:0s}
 #campN{font-size:var(--s)}
-#campN{position:fixed;left:16px;top:var(--purse);transform-origin:0 50%}
-#campN.late{color:#ff5a4e}
+#campN{position:fixed;left:16px;top:var(--purse)}
+#campN.late{color:#ff4a3d;animation:warn .5s ease-in-out infinite alternate}
+@keyframes warn{from,20%{color:#fff}80%,to{color:#ff4a3d}}
 #say{font-size:min(var(--l),(100vw - 32px)/14)}
 #say.long{font-size:var(--m)}
 #say{min-height:0;opacity:0;transition:opacity .3s}
@@ -497,14 +498,6 @@ i.old{position:absolute;outline:2px solid #111}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 #keymap .catch{animation:await .5s ease-in-out infinite alternate}
 @keyframes await{to{background:#ffe2b8;border-color:var(--go);transform:scale(1.05)}}
-#menu.bye{pointer-events:none}
-#menu[hidden].bye{display:flex!important;background:none;animation:stay .34s forwards}
-#menu.bye h1{animation:awayUp .32s cubic-bezier(.6,-.35,.8,.5) forwards}
-#menu.bye .acts>*{animation:awayDown .32s cubic-bezier(.6,-.35,.8,.5) forwards}
-body:has(#menu[hidden].bye) :is(#hud,#tip,#pause){visibility:hidden}
-@keyframes stay{to{visibility:hidden}}
-@keyframes awayUp{to{opacity:0;transform:translateY(-190px)}}
-@keyframes awayDown{to{opacity:0;transform:translateY(230px)}}
 #menu.soft h1{animation:softDown .42s cubic-bezier(.2,.9,.3,1) backwards}
 #menu.soft .acts{animation:softUp .42s cubic-bezier(.2,.9,.3,1) backwards}
 @keyframes softDown{from{opacity:0;transform:translateY(-28px)}}
@@ -1297,10 +1290,11 @@ canvas.addEventListener("webglcontextrestored", () => { setup(); resize(); resta
 const CAN_FULL = document.fullscreenEnabled && !APPLE_TOUCH;
 const DESKTOP_APP = self === top && !APPLE_TOUCH && !/Android/.test(navigator.userAgent) && matchMedia("(display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay)").matches;
 let wide = true;
-const FLICK = [["calc(2.25rem - 10px)", "calc(1.7rem - 10px)", "0"], ["0", "0", "calc(2.45rem - 10px)"]].map(([from, pull, wall]) => [
-  { transform: `translateX(${from})`, width: "1.25rem", easing: "ease-in" },
-  { offset: .38, transform: `translateX(${pull})`, width: "1.8rem", easing: "ease-in-out" },
-  { offset: .74, transform: `translateX(${wall})`, width: "1.05rem", easing: "ease-out" }, {}
+const FLICK = [["right", "left"], ["left", "right"]].map(([tail, nose]) => [
+  { [tail]: "2px", [nose]: "calc(100% - 2px - 1.25rem)", easing: "ease-in" },
+  { offset: .38, [tail]: "2px", [nose]: "calc(100% - 2px - 1.8rem)", easing: "ease-in-out" },
+  { offset: .74, [tail]: "calc(100% - 2px - 1.05rem)", [nose]: "2px", easing: "ease-out" },
+  { [tail]: "calc(100% - 2px - 1.25rem)", [nose]: "2px" }
 ]);
 function toggle(b, on) {
   if (b.getAttribute("aria-checked") === `${on}`) return;
@@ -1339,7 +1333,6 @@ function badge() {
   navigator.mediaSession.metadata = new MediaMetadata({ title: mode === "play" ? $("wave").textContent : "c2alt Games", artist: "Vikings vs Goblins", artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }] });
 }
 function show(next) {
-  $("menu").classList.toggle("bye", next === "play" && mode === "menu" && !swept);
   $("menu").classList.toggle("soft", next === "menu" && mode !== "menu");
   mode = next;
   paused = false;
@@ -1430,7 +1423,7 @@ function carry() {
   if (run.kind !== "solo" && run.code) { room(run.code, run.side, 2); return; }
   enterFull();
   net.code = "";
-  if (run.kind !== "net") { sweep(() => revive(run)); return; }
+  if (run.kind !== "net") { revive(run); return; }
   menu("seek");
   sized($("note"), words.retry);
   net.back(run);
@@ -1449,25 +1442,6 @@ function ask(key, then) {
   $("no").focus();
 }
 const NOTE = { main: "stop", seek: "seek", room: "waiting" };
-$("menu").addEventListener("animationend", e => {
-  if (e.animationName !== "stay") return;
-  $("menu").classList.remove("bye");
-  roof();
-});
-const SWEEP = 320;
-function sweep(then) {
-  if (swept) return;
-  if (mode !== "menu" || calm.matches) { then(); return; }
-  swept = true;
-  $("menu").classList.add("bye");
-  const dusk = canvas.animate({ opacity: [1, 0] }, { duration: SWEEP, easing: "ease-in", fill: "forwards" });
-  setTimeout(() => {
-    then();
-    dusk.cancel();
-    swept = false;
-  }, SWEEP);
-}
-let swept = false;
 let page = "main", shelf = "solo", pin = "", spun = 0, filled = 0;
 function slots() {
   const typed = page === "room" ? net.code : pin, from = page === "room" && (net.own === 1 || filled < 3) ? 4 : filled;
@@ -1851,7 +1825,6 @@ function visit() {
   if ($("campN").textContent !== away) {
     $("campN").classList.toggle("late", left <= 10);
     $("campN").textContent = away;
-    if (left && left <= 10) stir($("campN"), [{ transform: "scale(1.35)" }, {}], { duration: 260, easing: "ease-out" });
     $("campN").style.setProperty("--purse", $("hud").firstElementChild.getBoundingClientRect().bottom + 8 + "px");
   }
   if (now === 2 && camp !== 2) {
@@ -2270,7 +2243,9 @@ function flip(name) {
     b.setAttribute("aria-pressed", on);
     $(b.value).classList.toggle("away", !on);
     if (!on) return;
-    head("pausedT", `- ${ofRelics(b) ? words.relics : words.stats} -`);
+    const titles = [words.stats, words.relics].map(text => `- ${text} -`);
+    put("pausedT", titles[+ofRelics(b)]);
+    $("pausedT").style.setProperty("--n", Math.max(...titles.map(breadth)));
     put("whose", ofMate(b) ? words.mate : words.you);
     $("whose").classList.toggle("mate", ofMate(b));
   });
@@ -3351,10 +3326,7 @@ document.addEventListener("visibilitychange", () => {
     net.seek();
   }
 });
-const solo = () => {
-  enterFull();
-  sweep(() => { net.idle(); forget("solo"); play("solo", 0, seed()); });
-};
+const solo = () => { enterFull(); net.idle(); forget("solo"); play("solo", 0, seed()); };
 const quick = () => { enterFull(); forget("quick"); net.code = ""; net.guest = net.ok = 0; menu("seek"); net.seek(); };
 function room(code, guest, own, ok = 0) {
   enterFull();
