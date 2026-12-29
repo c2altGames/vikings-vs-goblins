@@ -32,16 +32,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #gold{margin-top:8px;display:flex;align-items:center;gap:8px}
 #goldN{translate:0 .0625em;transform-origin:0 46%}
 #coin{width:1.5rem;height:1.5rem;margin-left:-.1rem}
-#pause,#gear,#talk,#door{position:absolute;top:calc(var(--ust) + 12px);right:16px;z-index:1;display:flex;align-items:center;justify-content:center;gap:calc(var(--knob)*.13);width:var(--knob);height:var(--knob);min-height:0;margin:0;padding:0;background:#24211fcc;box-shadow:none}
-:is(#pause,#gear,#talk,#door,#loose).press{background:var(--rule)}
+#pause,#gear,#talk,#door,#fill{position:absolute;top:calc(var(--ust) + 12px);right:16px;z-index:1;display:flex;align-items:center;justify-content:center;gap:calc(var(--knob)*.13);width:var(--knob);height:var(--knob);min-height:0;margin:0;padding:0;background:#24211fcc;box-shadow:none}
+:is(#pause,#gear,#talk,#door,#fill,#loose).press{background:var(--rule)}
 #loose{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 5.5rem);z-index:1;display:grid;place-items:center;width:4rem;height:4rem;min-height:0;margin:0;padding:0;background:#24211fcc;box-shadow:none;animation:deal .2s backwards}
 #loose svg{width:2.75rem;height:2.75rem}
 #loose[hidden],#hud[hidden]~#loose{display:none}
-#gear{right:calc(var(--knob) + 28px)}
+:is(#gear,#fill){right:calc(var(--knob) + 28px)}
+#fill path{transform-box:fill-box;transform-origin:center;transition:rotate .24s cubic-bezier(.34,1.56,.64,1)}
+#fill.on path{rotate:180deg}
 #talk::after{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none}
 #talk:disabled{opacity:1;background:linear-gradient(0deg,#fff2 calc(var(--full) - 1px),#fff0 var(--full)),#24211fcc}
 #talk:disabled svg{filter:brightness(.66)}
-#menu[hidden]~#door{display:none}
+#menu[hidden]~:is(#door,#fill){display:none}
 #talk,#signs{top:calc(var(--ust) + var(--knob) + 24px)}
 #talk[aria-expanded=true]{background:var(--rule)}
 #signs{position:absolute;right:calc(var(--knob) + 28px);z-index:1;padding:6px;display:grid;grid-template-columns:repeat(3,auto);gap:6px;border:3px solid #fff;border-radius:10px;outline:2px solid #111;background:#24211fe0}
@@ -53,7 +55,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .cry.aloft::after{content:"";position:absolute;left:calc(50% - 7px);bottom:-9px;width:14px;height:14px;box-sizing:border-box;border:solid #111;border-width:0 3px 3px 0;background:linear-gradient(-45deg,#fff8ea 50%,#0000 0);transform:rotate(45deg)}
 #hud[hidden]~#door[hidden]~#gear{right:16px}
 #hud[hidden]~#pause{display:none}
-:is(#gear,#talk,#door) svg:not(.key){width:calc(var(--knob)*.565);height:calc(var(--knob)*.565)}
+:is(#gear,#talk,#door,#fill) svg:not(.key){width:calc(var(--knob)*.565);height:calc(var(--knob)*.565)}
 #paused:not([hidden])~:is(#pause,#gear){z-index:3}
 body:has(#settings:not([hidden])) :is(#pause,#gear){z-index:5}
 #paused:not([hidden])~#pause,#gear:has(~#settings:not([hidden])){background:var(--rule)}
@@ -315,7 +317,7 @@ button.go{background:var(--go)}
 button *{pointer-events:none}
 button:not(.card){--dip:4px;--sink:.1;translate:0 calc(var(--p,0)*var(--dip));scale:calc(1 - var(--p,0)*var(--sink))}
 button:is(.row,.flip){--dip:2px;--sink:.05}
-button:is(#pause,#gear,#talk,#door,#loose){--dip:2px;--sink:.16}
+button:is(#pause,#gear,#talk,#door,#fill,#loose){--dip:2px;--sink:.16}
 #sheets button{translate:none;scale:none}
 #sheets button svg{scale:calc(1 - var(--p,0)*.2)}
 #sheets .press{filter:none!important}
@@ -332,7 +334,7 @@ body:not(.pad,.tab) button:is(.flip,.row):hover{transform:none;filter:none;box-s
 body:not(.pad,.tab) #options li:has(>button:hover){z-index:1}
 body:not(.pad,.tab) #options li:has(>button:hover)::after{display:block}
 body:not(.pad,.tab) :is(.modes,#tongues) button[aria-pressed=true]:hover{filter:brightness(1.12)}
-body:not(.pad,.tab) :is(#pause,#gear,#talk,#door,#clip):hover{transform:none;background:var(--rule)}
+body:not(.pad,.tab) :is(#pause,#gear,#talk,#door,#fill,#clip):hover{transform:none;background:var(--rule)}
 body:not(.pad,.tab) #saved:has(#carry:hover){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
 body:not(.pad,.tab) #saved :hover{z-index:1}
 body:not(.pad,.tab) #saved :hover::after{content:"";position:absolute;inset:-3px;border:5px solid var(--gold);border-radius:10px 0 0 10px;pointer-events:none}
@@ -345,7 +347,7 @@ body:not(.pad,.tab) .dial:hover::-moz-range-track{border-color:var(--gold);box-s
 :is(.pad #options li:has(>button:focus),.tab #options li:has(>button:focus-visible)){z-index:1}
 :is(.pad #options li:has(>button:focus),.tab #options li:has(>button:focus-visible))::after{display:block}
 .pad :is(.modes,#tongues) button[aria-pressed=true]:focus,.tab :is(.modes,#tongues) button[aria-pressed=true]:focus-visible{filter:brightness(1.12)}
-.pad :is(#pause,#gear,#talk,#door,#clip):focus,.tab :is(#pause,#gear,#talk,#door,#clip):focus-visible{transform:none;background:var(--rule)}
+.pad :is(#pause,#gear,#talk,#door,#fill,#clip):focus,.tab :is(#pause,#gear,#talk,#door,#fill,#clip):focus-visible{transform:none;background:var(--rule)}
 .pad #saved:has(#carry:focus),.tab #saved:has(#carry:focus-visible){transform:translateY(3px) scale(1.04);box-shadow:0 2px 0 2px #111,0 0 26px 8px #ffd24a66}
 .pad #saved :focus,.tab #saved :focus-visible{z-index:1}
 .pad #saved :focus::after,.tab #saved :focus-visible::after{content:"";position:absolute;inset:-3px;border:5px solid var(--gold);border-radius:10px 0 0 10px;pointer-events:none}
@@ -622,7 +624,7 @@ i.old{position:absolute;outline:2px solid #111}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.347</span>
+<span id="build" class="o">v0.348</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -634,6 +636,7 @@ i.old{position:absolute;outline:2px solid #111}
 </section>
 <button id="pause"><b></b></button>
 <button id="door" data-name="quit" data-on="main" hidden></button>
+<button id="fill" data-name="full" data-on="main" hidden></button>
 <button id="gear" data-name="settings" hidden></button>
 <button id="talk" data-name="signs" aria-expanded="false" hidden></button>
 <div id="signs" role="group" data-name="signs" hidden></div>
@@ -1377,8 +1380,8 @@ canvas.addEventListener("webglcontextlost", e => e.preventDefault());
 canvas.addEventListener("webglcontextrestored", () => { setup(); resize(); restart(); });
 
 const CAN_FULL = document.fullscreenEnabled && !APPLE_TOUCH;
-const DESKTOP_APP = self === top && !APPLE_TOUCH && !/Android/.test(navigator.userAgent) && matchMedia("(display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay)").matches;
-let wide = true;
+const ANDROID = /Android/.test(navigator.userAgent), DESKTOP_APP = self === top && !APPLE_TOUCH && !ANDROID && matchMedia("(display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay)").matches;
+let wide = false, shrunk = false;
 const FLICK = [["right", "left"], ["left", "right"]].map(([tail, nose]) => [
   { [tail]: "2px", [nose]: "calc(100% - 2px - 1.25rem)", easing: "ease-in" },
   { offset: .38, [tail]: "2px", [nose]: "calc(100% - 2px - 1.8rem)", easing: "ease-in-out" },
@@ -1390,16 +1393,25 @@ function toggle(b, on) {
   b.setAttribute("aria-checked", on);
   stir(b.querySelector("i"), FLICK[+on], { duration: 340, pseudoElement: "::before" });
 }
-const spanned = () => toggle($("full"), !!document.fullscreenElement);
+function spanned() {
+  toggle($("full"), !!document.fullscreenElement);
+  $("fill").classList.toggle("on", !!document.fullscreenElement);
+}
 function enterFull() {
   if (CAN_FULL && wide && !document.fullscreenElement)
     document.documentElement.requestFullscreen({ navigationUI: "hide", keyboardLock: DESKTOP_APP ? "browser" : "none" }).catch(() => document.documentElement.requestFullscreen({ navigationUI: "hide" })).catch(() => {});
 }
-function exitFull() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function exitFull() {
+  if (!document.fullscreenElement) return;
+  shrunk = true;
+  document.exitFullscreen().catch(() => {});
+}
 document.addEventListener("fullscreenchange", () => {
   spanned();
   if (document.fullscreenElement) { if (DESKTOP_APP) navigator.keyboard?.lock?.(["Escape"]).catch(() => {}); return; }
   if (DESKTOP_APP) navigator.keyboard?.unlock?.();
+  if (!ANDROID && !shrunk && document.hasFocus()) keep("full", +(wide = false));
+  shrunk = false;
   if (DESKTOP_APP || using === "touch") leave();
 });
 let lock = null, watch = 0;
@@ -1751,6 +1763,7 @@ $("corners").innerHTML = picture([0, 90, 180, 270].map(a => `<g transform="rotat
 $("bell").innerHTML = picture(poly(GOLD[1], "24 50h16l-8 12") + pair(GOLD, "32 3a4 4 0 0 0-4 4v2C19 11 14 18 14 27v14l-7 10h25", "32 3a4 4 0 0 1 4 4v2c9 2 14 9 14 18v14l7 10H32"));
 $("quake").innerHTML = picture(`<g transform="rotate(12 32 32)">${pair(STEEL, "19 6h13v52H19", "32 6h13v52H32") + poly("#7cc8ff", "23 12h18v36H23") + poly("#1d1a18", "29 51h6v4h-6")}</g>` + poly(GOLD[0], "9 14l4 3-4 8 5 7-5 7 4 8-4 3-6-11 4-7-4-7M55 14l-4 3 4 8-5 7 5 7-4 8 4 3 6-11-4-7 4-7"));
 $("gear").innerHTML = `<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="5.6" fill="none" stroke="#fff" stroke-width="4.4"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path fill="#fff" d="M-2.7-7h5.4l-.9-4.6h-3.6z" transform="rotate(${a})"/>`).join("")}</svg>`;
+$("fill").innerHTML = `<svg viewBox="-12 -12 24 24" aria-hidden="true">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a})"><path fill="#fff" d="M-10.5-10.5h8v3.5h-4.5v4.5h-3.5z"/></g>`).join("")}</svg>`;
 $("door").innerHTML = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M-11.5-10.5 0-12v24l-11.5-1.5zM-4.5 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/><path fill="none" stroke="#fff" stroke-width="2.4" d="M0-9.3h3.3v3.5M3.3 5.8v3.5h-3.3"/><path fill="#fff" d="M6.4-5 12 0 6.4 5v-3.4h-4v-3.2h4z"/></svg>';
 for (const el of document.querySelectorAll(".coin")) el.innerHTML = picture(COIN);
 const BAYS = 16;
@@ -2680,7 +2693,6 @@ function settings() {
   turnTo("options");
   $("settings").hidden = false;
   $("done").focus();
-  enterFull();
 }
 new ResizeObserver(() => {
   const box = $("options"), rows = [...box.children].filter(li => li.offsetWidth), right = li => li.offsetLeft + li.offsetWidth, foot = li => li.offsetTop + li.offsetHeight;
@@ -4067,10 +4079,12 @@ graphics(MODES.some(b => b.value === kept("graphics")) ? kept("graphics") : "aut
   const [was, when, pace] = (kept("grade") || "").split(",");
   if (look === "auto" && LADDER[was] && Date.now() - when < REMEMBER) { norm = +pace; climb(+was); }
 }
-$("full").onclick = () => { wide = !document.fullscreenElement; keep("full", +wide); if (wide) enterFull(); else exitFull(); };
-wide = kept("full") !== "0";
+$("fill").onclick = $("full").onclick = () => { wide = !document.fullscreenElement; keep("full", +wide); if (wide) enterFull(); else exitFull(); };
+wide = +(kept("full") ?? (DESKTOP_APP || ANDROID)) > 0;
+if (DESKTOP_APP) for (const kind of ["pointerup", "keydown"]) addEventListener(kind, e => { if (e.code !== "Escape") enterFull(); }, true);
 spanned();
 $("fullRow").hidden = !CAN_FULL;
+$("fill").hidden = !CAN_FULL || DESKTOP_APP || ANDROID;
 $("muteRow").hidden = !(APPLE_TOUCH && navigator.audioSession);
 $("mute").onclick = () => { const on = $("mute").getAttribute("aria-checked") !== "true"; audio.speakUp(on); keep("mute", +on); };
 audio.speakUp(kept("mute") === "1");
