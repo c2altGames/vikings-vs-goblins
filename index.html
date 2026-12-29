@@ -624,7 +624,7 @@ i.old{position:absolute;outline:2px solid #111}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.350</span>
+<span id="build" class="o">v0.351</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -1772,7 +1772,7 @@ const BAYS = 16;
 let weapon = 0, wing = "heroes", relicAt = -1, seen = 0, yaw = 0, pending = 0, prized = 0, noted = 0;
 const LATCH = ["", "warrior", "flock", "barrel"], RAVENS = 2, BARREL = 3, news = [];
 const QUESTS = [[RAVENS, "fed", 10, () => g.prey()], [BARREL, "culled", 2000, () => g.bagged()]].map(([arm, name, goal, count]) => ({ arm, name, goal, count, done: +kept(name), seen: 0 }));
-const latch = LATCH.map(name => name ? kept(name) || "" : "2"), known = k => !!latch[k];
+const latch = LATCH.map((name, k) => name ? kept(name) || (k === BARREL ? "2" : "") : "2"), known = k => !!latch[k];
 if (known(+kept("hero"))) weapon = +kept("hero");
 const met = kind => !!(seen >> kind & 1);
 const WINGS = {
@@ -2123,7 +2123,7 @@ function award(k) {
 function hunt() {
   for (const q of QUESTS) {
     const now = q.count(), more = now - q.seen;
-    if (latch[q.arm] || more <= 0) continue;
+    if ((q.arm === BARREL ? q.done === q.goal : latch[q.arm]) || more <= 0) continue;
     q.seen = now;
     keep(q.name, q.done = Math.min(q.done + more, q.goal));
     if (q.done === q.goal) award(q.arm);
