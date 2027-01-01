@@ -408,6 +408,7 @@ claude-share button{width:100%}
 @media(orientation:landscape) and (max-height:560px){#room{align-self:flex-start}#hunt{contain:inline-size;justify-self:stretch;white-space:normal;text-wrap:wrap}#roomT{line-height:1.5;font-size:var(--m)}#menu:not(.past) #clip{top:calc(100% + 14px);left:calc(50% - var(--knob)/2)}#menu #past{top:calc(100% + 12px);left:50%;right:auto;transform:translateX(-50%)}}
 @media(max-height:480px){.panel{padding-block:16px}h1{margin:0}.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acts p{grid-column:1/-1;justify-self:center}#saved{grid-column:1/-1}}
 @media(orientation:portrait){#grid{--cols:4}#menu[data-page=unlocks] :is(#shelf,#back){align-self:center;width:calc(min(100%,max(38vh,19rem),26rem) + 22px);width:calc(min(100%,max(38dvh,19rem),26rem) + 22px)}#grid{--gap:clamp(6px,1.3vh,12px)}}
+@media(orientation:portrait) and (max-width:600px){body:has(:is(#fill,#door):not([hidden])) #who{padding-top:calc(var(--knob) - 10px)}body:has(:is(#fill,#door):not([hidden])) #whoT{line-height:1.5;font-size:min(var(--xl),(100vw - 64px)/var(--n))}}
 @media(orientation:portrait),(max-height:480px),(max-height:560px) and (orientation:landscape){#menu[data-page=unlocks] #note{flex:none;max-width:calc(100vw - 16px);height:3em;font-size:min(var(--s),max(10px,(100vw - 16px)*2/(var(--n) + 10)))}}
 @media(max-height:480px),(max-height:560px) and (orientation:landscape){#menu[data-page=unlocks]{flex-direction:row;align-items:stretch;gap:12px}#who{min-width:0}#whoT{font-size:min(var(--l),(34vw - 24px)/var(--n))}#menu[data-page=unlocks] .acts{flex:0 0 min(64%,38rem);margin:auto 0;flex-flow:column}#menu[data-page=unlocks] .acts>*{flex:none}#grid{--gap:6px}#menu[data-page=unlocks] #note{align-self:stretch;width:auto;margin-right:calc(var(--wing) + 4px);font-size:min(var(--s),(64vw - var(--wing) - 29px)*3/(var(--n) + 15))}}
 @media(max-height:400px) and (orientation:landscape){#menu[data-page=unlocks] #back{min-height:var(--low)}#menu[data-page=unlocks] .acts{gap:9px}}
@@ -693,7 +694,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.392</span>
+<span id="build" class="o">v0.393</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
