@@ -244,7 +244,6 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 #kinds [aria-pressed=true]{color:#fff}
 #kinds svg:not(.key){flex:none;width:1.75rem;height:1.75rem}
 #kinds button>span{font-size:min(1em,(100cqw - 3.25rem)/var(--most));line-height:1.2}
-#kinds :where([aria-pressed=false]:not(.press)) svg:not(.key){opacity:.35}
 #grid [aria-pressed=true]{background:var(--go);color:#111}
 #grid button{aspect-ratio:1;min-height:0;padding:0;display:grid;place-items:center;border-width:calc(var(--cell)*.081);border-radius:calc(var(--cell)*.178);background:var(--pane);color:#fff;font-size:calc(var(--cell)*.4)}
 :is(#grid button,#prize>span)>span{grid-area:1/1;width:100%;height:100%;display:grid;place-items:center}
@@ -444,13 +443,14 @@ claude-share button{width:100%}
 .card .tape{border-radius:6px;transition:none}
 .card .tape svg{display:block;width:auto;height:min(70%,10rem)}
 .card .rank{z-index:1}
-.card.tile{z-index:4;border-color:#0000;outline-color:#0000;background:none;transition:none}
+.card.tile{z-index:4;border-color:#0000;outline-color:#0000;background:none;transition:filter .15s}
 .spin .card.tile{box-shadow:none!important}
 .tile>:not(.tape){visibility:hidden}
 .tile .tape{z-index:4;inset:0 auto auto 0;box-sizing:border-box;border:3px solid var(--c);border-radius:10px;outline:2px solid #111;background:var(--pane);box-shadow:var(--drop);will-change:transform}
 .tile .tape svg{height:max(61.5%,3.4rem)}
 .tile:not(.blank) .tape i>span{border:0}
 .spin .card{transform:none!important;filter:none!important;box-shadow:var(--drop)!important}
+.hush .card:not(.star){filter:brightness(.42)!important}
 .spin .card::after,.spin .a{display:none!important}
 .spin .art svg{transform:none!important;animation:none!important}
 .card.lift{--glow:0 0 28px 6px;z-index:1;transform:translateY(-8px) scale(1.04);box-shadow:var(--drop),var(--glow) var(--c)}
@@ -689,7 +689,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.387</span>
+<span id="build" class="o">v0.388</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -1824,9 +1824,8 @@ const BRUTE = fit(1.05, 32, 33, pair(WHITE, "11 27C1 27-5 18-3 5l6 2c0 7 3 11 10
 const TEMPLE = pair(GOLD, "32 3L3 20v8h29", "32 3l29 17v8H32") + poly(WHITE[0], "9 30h10v20H9M27 30h5v20h-5") + poly(WHITE[1], "32 30h5v20h-5M45 30h10v20H45") + pair(GOLD, "3 52h29v9H3", "32 52h29v9H32");
 const TABS = [
   pair(["#f0524b", "#c4323c"], "5 38h8v22H5", "13 38h8v22h-8") + pair(GOLD, "24 23h8v37h-8", "32 23h8v37h-8") + pair(["#7be37b", "#3fae4a"], "43 6h8v54h-8", "51 6h8v54h-8"),
-  pair(GOLD, "32 0a10 10 0 0 0-10 10v8h4.500v-8a5.500 5.500 0 0 1 5.500-5.500", "32 0a10 10 0 0 1 10 10v8h-4.500v-8a5.500 5.500 0 0 0-5.500-5.500") + inked(pair(GOLD, "32 15H21L8 28v23l13 13h11", "32 15h11l13 13v23L43 64H32") +
-    pair(["#b87a1f", "#96611a"], "32 21.500h-8.500L14.500 31v17l9 9.500H32", "32 21.500h8.500l9 9.500v17l-9 9.500H32") + pair(["#8fe0ff", "#55b8f0"], "32 24L17.500 38.500H32", "32 24l14.500 14.500H32") +
-    pair(["#3f8fd0", "#2f6fae"], "17.500 38.500L32 55V38.500", "46.500 38.500L32 55V38.500") + poly("#d8f6ff", "32 24L17.500 38.500H23l9-9"))
+  pair(GOLD, "8 3C8 20 19 30 32 30v-7C23 23 15 16 15 3", "56 3C56 20 45 30 32 30v-7c9 0 17-7 17-20") + pair(GOLD, "32 21L13 42 32 63", "32 21L51 42 32 63") +
+    pair(["#8fe0ff", "#55b8f0"], "32 30L21 42h11", "32 30L43 42H32") + pair(["#3f8fd0", "#2f6fae"], "21 42L32 54V42", "43 42L32 54V42")
 ];
 const SCROLL = pair(["#f7dda6", "#e3bf7e"], "11 9h21v46H11", "32 9h21v46H32") + pair(["#d3ab6c", "#b98f52"], "6 4h26v9H6M6 51h26v9H6", "32 4h26v9H32M32 51h26v9H32") + poly("#6b4226", "18 20h28v5H18M18 30h28v5H18M18 40h18v5H18");
 const FACE = inked(poly("currentColor", "41 41h24v24H41") + poly("#111", "46 47h4v9h-4M56 47h4v9h-4")), SKINS = ["#ffc780", "#73c7ff"];
@@ -1846,10 +1845,6 @@ const ARMS = [
   PERCH,
   KEG
 ];
-const slung = (a, k, x, y, p) => `<g transform="translate(-3.200) rotate(${a} 32 32)">${fit(k, x, y, p)}</g>`;
-const STAND = poly("#f4efe4", "16 41h32l14 7-14 7H16L2 48") + pair(["#cfc6b6", "#a89f90"], "2 48l14 7h16v9H16L2 57", "62 48l-14 7H32v9h16l14-7") + pair(GOLD, "2 51l14 7h16v3H16L2 54", "62 51l-14 7H32v3h16l14-7") +
-  inked(poly("#ffdca6", "14 7l7-7h29l-7 7") + poly("#ffc780", "14 7h29v43H14") + poly("#e0a562", "43 7l7-7v43l-7 7") + poly("#1d1a18", "19.800 15h5v10h-5M31.400 15h5v10h-5"));
-const KINDS = [STAND, slung(-38, 1.1, 32, 31, arrow("")) + slung(38, .9, 28.2, 33, inked(AXE)), TABS[1]];
 const picture = p => `<svg viewBox="-3 -3 70 70" aria-hidden="true">${inked(p)}</svg>`, svg = k => picture(ICON[k]);
 const sketch = p => `<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const COPY = sketch('<path stroke="#fff" d="M6 7H14A2.500 2.500 0 0 1 16.500 9.500V21A2.500 2.500 0 0 1 14 23.500H6A2.500 2.500 0 0 1 3.500 21V9.500A2.500 2.500 0 0 1 6 7ZM9 7V5A2.500 2.500 0 0 1 11.500 2.500H19.500A2.500 2.500 0 0 1 22 5V16.500A2.500 2.500 0 0 1 19.500 19H16.500"/>');
@@ -1892,7 +1887,8 @@ const armed = k => Number.isInteger(k) && ARMS[k] ? k : 0;
 const worn = art => picture(art).replace("<svg", '<svg class="arm"'), emblem = k => worn(ARMS[k]);
 const bays = () => [...$("grid").children];
 $("grid").innerHTML = '<button><span class="face"></span><span></span></button>'.repeat(BAYS);
-KINDS.forEach((art, k) => $("kinds").children[k].insertAdjacentHTML("afterbegin", picture(art)));
+["M10 7h44v50H10zM20 24h8v16h-8zM36 24h8v16h-8z", "M60.4 3.2L59.2 14.6L35 38.8L24.8 28.7L49 4.5zM15.9 26.1L37.6 47.8L32.5 52.8L10.8 31.2zM15.9 42.6L21 47.8L9.6 59.2L4.5 54z", "M32 15L57 39.500 32 64 7 39.500zM32 28L20.500 39.500 32 51 43.500 39.500zM32 0a8 8 0 0 1 8 8v4l-5 1V8a3 3 0 0 0-6 0v5l-5-1V8a8 8 0 0 1 8-8z"].forEach((art, k) =>
+  $("kinds").children[k].insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${art}"/></svg>`));
 function behold() {
   seen |= +kept("seen");
   for (const kind of RELIC.keys()) if (g.wareHeld(kind) || g.camp() === 2 && [0, 1, 2].some(k => g.wareKind(k) === kind)) seen |= 1 << kind;
@@ -1911,6 +1907,7 @@ function gauge() {
   for (const b of bays()) b.fetter?.fit();
 }
 function stock() {
+  opening = [];
   gauge();
   const { art, name, open } = WINGS[wing];
   seen |= +kept("seen");
@@ -1982,8 +1979,10 @@ function elect(k) {
     if (using === "touch") noted = setTimeout(() => gloss(-1), 2500);
     return;
   }
+  if (wing === "weapons" && opening.some(q => q.k === k)) return;
   if (fetter && latch[k] === "1") { keep("hero", weapon = k); release(k); return; }
   if (k === at()) return;
+  opening = [];
   if (wing === "relics") relicAt = k;
   else keep("hero", weapon = k);
   lineup();
@@ -2091,11 +2090,13 @@ function veil(pen, { rim, bend }, held) {
   pen.fillRect(-SIDE, cut - 1.6, 2 * SIDE, 3.2);
   pen.restore();
 }
-function strain(pen, now, frame, h) {
+const mingle = (from, to, t) => Object.fromEntries(Object.entries(to).map(([k, v]) => [k, (from[k] ?? +/wide|tall|size/.test(k)) * (1 - t) + v * t]));
+function strain(pen, now, frame, h, from) {
   const ramp = smooth(0, .08, h), amp = .6 * ramp + .8 * h, wave = -Math.sin(60 * (1 - h) + 25 * (1 - h * h)), u = Math.min(h / .14, 1), jolt = Math.sin(Math.PI * u) * (1 - u);
   veil(pen, frame, h);
-  strand(pen, chains(now, frame, .4 * ramp + 1.2 * h));
-  padlock(pen, { gold: true, x: amp * wave, y: 1.4 * jolt, spin: -.045 * amp / 1.4 * wave, lift: 1 - (1 - h) ** 2, hot: .5 * h, wide: 1 + .1 * jolt, tall: 1 - .12 * jolt });
+  const pose = mingle(from, { sway: .4 * ramp + 1.2 * h, x: amp * wave, y: 1.4 * jolt, spin: -.045 * amp / 1.4 * wave, lift: 1 - (1 - h) ** 2, hot: .5 * h, wide: 1 + .1 * jolt, tall: 1 - .12 * jolt, size: 1 }, smooth(0, .16, h));
+  strand(pen, chains(now, frame, pose.sway));
+  padlock(pen, { gold: true, ...pose });
 }
 function brace(pen, now, frame, t) {
   const w = t / (SNAP - STRAIN), wave = Math.sin(t * 110);
@@ -2152,7 +2153,7 @@ function shatter(pen, { hook, half }, r, luck) {
 }
 function fetter(at, gold, riddle) {
   const [face, bolt] = at.querySelectorAll("span"), sheet = document.createElement("canvas"), pen = sheet.getContext("2d"), luck = Array.from({ length: 32 }, () => [Math.random(), Math.random(), Math.random()]);
-  let turn = 0, freed = false, begging = false;
+  let turn = 0, freed = false, begging = false, last = {};
   bolt.replaceChildren(sheet);
   const draw = paint => {
     const style = getComputedStyle(at), side = parseFloat(style.width), rim = parseFloat(style.borderLeftWidth), bend = parseFloat(style.borderTopLeftRadius) - rim, unit = SIDE / side, hook = SIDE / 2 + .77 - (rim + bend * (1 - Math.SQRT1_2)) * unit;
@@ -2170,7 +2171,7 @@ function fetter(at, gold, riddle) {
     };
     step();
   };
-  const rest = (sway = 0, pose = {}) => draw((now, frame) => { veil(pen, frame, 0); strand(pen, chains(now, frame, sway)); padlock(pen, { gold, riddle, ...pose, size: (pose.size ?? 1) * (riddle ? 1.4 : 1) }); });
+  const rest = (sway = 0, pose = {}) => draw((now, frame) => { last = { sway, ...pose }; veil(pen, frame, 0); strand(pen, chains(now, frame, sway)); padlock(pen, { gold, riddle, ...pose, size: (pose.size ?? 1) * (riddle ? 1.4 : 1) }); });
   const beg = () => {
     begging = true;
     if (calm.matches) { rest(0, { hot: .35 }); return; }
@@ -2188,6 +2189,7 @@ function fetter(at, gold, riddle) {
       if (!freed) run(.45, u => { u /= .45; const left = much * Math.exp(-3.2 * u); rest(.9 * much * (1 - u) ** 2, { x: 2.4 * way * left * Math.sin(ROUND * u), y: 3.2 * down * left * Math.sin(ROUND * u), spin: .17 * way * left * Math.sin(3 * Math.PI * u), size: 1 + .07 * much * Math.sin(Math.PI * u) * (1 - u) }); }, () => { if (begging) beg(); });
     },
     open(then) {
+      const from = last;
       let heard = 0;
       freed = true;
       begging = false;
@@ -2201,7 +2203,7 @@ function fetter(at, gold, riddle) {
       run(SETTLED, (t, now, frame) => {
         while (t >= [0, .42, SNAP - .3, Infinity][heard]) { const s = heard++ < 2 ? CLATTER : UNLOCK; audio.play(s, g.level(s)); }
         if (t >= SNAP && at.classList.contains("shut")) { at.classList.remove("shut"); then?.(); }
-        if (t < STRAIN) strain(pen, now, frame, t); else if (t < SNAP) brace(pen, now, frame, t - STRAIN); else shatter(pen, frame, t - SNAP, luck);
+        if (t < STRAIN) strain(pen, now, frame, t, from); else if (t < SNAP) brace(pen, now, frame, t - STRAIN); else shatter(pen, frame, t - SNAP, luck);
         face.style.scale = popped(t - SNAP);
       }, () => { sheet.remove(); face.style.scale = ""; });
     }
@@ -2211,7 +2213,14 @@ function gild() {
   LATCH.forEach((name, k) => { if (name) latch[k] = kept(name) || latch[k]; });
   $("unlocks").classList.toggle("fresh", latch.includes("1"));
 }
+let opening = [], soaring = false;
+const racked = () => page === "unlocks" && wing === "weapons";
+function launch() {
+  if (!soaring && opening[0]?.free && racked()) fling(opening[0].k);
+}
 function release(k) {
+  const mine = { k };
+  opening.push(mine);
   keep(LATCH[k], latch[k] = "2");
   gild();
   const b = bays()[k];
@@ -2220,9 +2229,10 @@ function release(k) {
     if (far) next.animate([], (SNAP + .07 * far - .04) * 1000).onfinish = () => { next.fetter?.nudge(x / far, Math.min(1.1 * far ** -.8, 1), y / far); };
   }
   b.fetter.open(() => {
-    keep("hero", weapon = k);
-    if (page !== "unlocks" || wing !== "weapons") return;
-    fling(k);
+    if (!racked()) return;
+    mine.free = true;
+    launch();
+    clearTimeout(noted);
     head("note", words.opened[k - 1]);
     stir($("note"), [{ color: "#ffd24a", transform: "scale(.7)" }, { offset: .25, color: "#ffd24a", transform: "scale(1.2)" }, { offset: .8, color: "#ffd24a", transform: "none" }, {}], 2200);
     noted = setTimeout(gaze, 2600);
@@ -2230,12 +2240,17 @@ function release(k) {
 }
 function fling(k) {
   const show = () => {
+    const wish = weapon;
+    opening.shift();
+    weapon = k;
     lineup();
+    weapon = wish;
     g.enroll(0, k);
     g.exhibit(RELIC.length + 1 + k);
     g.face(yaw = 0);
   };
   if (calm.matches) { show(); return; }
+  soaring = true;
   const at = bays()[k], a = at.getBoundingClientRect(), box = $("who").getBoundingClientRect(), top = $("whoN").getBoundingClientRect().bottom, el = document.createElement("div"), size = Math.min(box.width, box.height) * .5;
   const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = box.left + box.width / 2, y1 = top + (box.bottom - top) * .5;
   el.className = "flung";
@@ -2247,15 +2262,22 @@ function fling(k) {
   g.jar(.5);
   shove($("shelf"), 1.2);
   const from = performance.now(), fly = () => {
-    const u = Math.min((performance.now() - from) / 640, 1), grown = u < .45 ? .35 + 2.2 * u : 1.34 - .5 * ((u - .45) / .55) ** 2, here = page === "unlocks" && wing === "weapons" && weapon === k;
+    const u = Math.min((performance.now() - from) / 640, 1), grown = u < .45 ? .35 + 2.2 * u : 1.34 - .5 * ((u - .45) / .55) ** 2, here = racked() && opening[0]?.k === k;
     if (here && u < 1) {
       el.style.transform = `translate(${x0 + (x1 - x0) * u - size / 2}px,${y0 + (y1 - y0) * u - Math.sin(Math.PI * u) * innerHeight * .2 - size / 2}px) scale(${grown}) rotate(${-720 * u * (1.6 - .6 * u)}deg)`;
       requestAnimationFrame(fly);
       return;
     }
+    soaring = false;
+    if (!here) {
+      stir(el, [{}, { opacity: 0, scale: .2 }], 140);
+      setTimeout(() => el.remove(), 120);
+      launch();
+      return;
+    }
     requestAnimationFrame(() => el.remove());
-    if (!here) return;
     show();
+    launch();
     strike(SLAM, 1.1, 1.1);
     strike(THUMP, 1.5, .9);
     strike(LEGEND, 1.2);
@@ -2406,7 +2428,7 @@ function gift(like) {
   const s = .7, w = like.offsetWidth * s * .6 + 8, h = like.offsetHeight * s * .6 + 8, side = Math.abs(hx - mine) > 60 ? Math.sign(hx - mine) : like.offsetLeft + w > hx ? -1 : 1;
   flights.push({ el, glow: el, x: Math.min(Math.max(hx + side * (w + 16), w), innerWidth - w), y: Math.min(Math.max(hy - h - 60, h + 60), innerHeight - h), s, mate: 1, t: -.22, end() { g.shine(1); } });
 }
-const STOP = .46, APART = .27, FOLD = .12, FLIGHT = .34, UNROLL = .16, TALLY = .42, stride = steps => Math.min(.058, .75 / steps);
+const STOP = .46, APART = .27, FOLD = .12, FLIGHT = .34, UNROLL = .16, TALLY = .42, HOLD = .46, SLIP = .2, SOFT = .09, stride = steps => Math.min(.058, .75 / steps);
 const notches = n => Math.min(Math.max(n, 5), 12), counted = (t, ticks) => t < 0 ? 0 : Math.min(Math.floor(ticks * (t / TALLY) ** (2 / 3)), ticks);
 function notch(el, now, ticks, top) {
   if (now < ticks) strike(RAP, .35, .9 + .055 * now);
@@ -2433,48 +2455,111 @@ function berth(b, k) {
     x1: art.offsetLeft + art.offsetWidth / 2, y1: b.clientHeight / 2, w1: art.offsetWidth + 6, h1: b.offsetHeight
   };
 }
-function glide({ tape, rank, stop, hit }, { x0, y0, w0, h0, x1, y1, w1, h1 }, k, t) {
-  const u = Math.max(t - stop, 0) / (hit - stop), rise = 1 - (1 - Math.min(u / .45, 1)) ** 2, fall = Math.max((u - .45) / .55, 0) ** 1.9, mix = (a, b) => a + (b - a) * fall, w = mix(w0, w1), h = mix(h0, h1), high = rise * (1 - fall), swell = (.2 + .05 * rank) * high;
-  tape.style.width = w + "px";
-  tape.style.height = h + "px";
-  tape.style.transform = `translate(${mix(x0, x1) + (1 - k) * w * swell / 2 - w / 2}px,${mix(y0, y1) - 14 * high - h / 2}px) scale(${springy(t / .2) * (1 + swell)}) rotate(${(k - 1 || .6) * 5 * Math.sin(Math.PI * fall) - 3 * high}deg)`;
+function plate(style, { x0, y0, w0, h0, x1, y1, w1, h1 }, k, fall, high, swell, size) {
+  const mix = (a, b) => a + (b - a) * fall, w = mix(w0, w1), h = mix(h0, h1);
+  style.width = w + "px";
+  style.height = h + "px";
+  style.transform = `translate(${mix(x0, x1) + (1 - k) * w * swell / 2 - w / 2}px,${mix(y0, y1) - 14 * high - h / 2}px) scale(${size * (1 + swell)}) rotate(${(k - 1 || .6) * 5 * Math.sin(Math.PI * fall) - 3 * high}deg)`;
 }
-let dealing = null;
-function reel(steps) {
-  const list = [...$("cards").children], tiles = getComputedStyle($("cards")).flexDirection === "column", weapon = g.weaponKind(0), any = n => Math.floor(Math.random() * n);
-  dealing = { t: 0, tiles, steps, step: stride(steps), end: 0, cards: list.map((b, k) => {
-    const kind = g.cardKind(k), rank = g.cardRank(k), stop = (tiles ? .6 : STOP) + APART * k, tape = document.createElement("span"), cells = Math.round(15 * stop);
+function glide({ tape, rank, stop, go, hit }, spot, k, t) {
+  const u = Math.max(t - go, 0) / (hit - go), fall = Math.max((u - .45) / .55, 0) ** 1.9, high = (1 - (1 - Math.min(u / .45, 1)) ** 2) * (1 - fall), v = Math.max(t - stop, 0);
+  plate(tape.style, spot, k, fall, high, (.2 + .05 * rank) * high, (dealing.old ? 1 : springy(t / .2)) * (1 + .2 * Math.exp(-9 * v) * Math.sin(34 * v)));
+}
+const tiled = () => getComputedStyle($("cards")).flexDirection === "column";
+const slat = (kind, rank, weapon) => `<span style="--c:${TINT[rank]}">${crest(kind, weapon)}</span>`;
+function strip(cells) {
+  const tape = document.createElement("span");
+  tape.className = "tape";
+  tape.innerHTML = `<i>${cells.join("")}</i>`;
+  return tape;
+}
+let dealing = null, turning = null;
+function unfold() {
+  if (dealing) stopReels();
+  const old = $("cards").dataset.hand.split(",").map(Number), tiles = tiled(), weapon = g.weaponKind(0);
+  $("cards").dataset.hand = dealtNow();
+  $("cards").classList.add("spin");
+  ready = Infinity;
+  turning = { t: 0, old, tiles, cards: [...$("cards").children].map((b, k) => {
+    const tape = strip([slat(old[2 * k], old[2 * k + 1], weapon)]);
+    if (!tiles) b.append(tape);
+    return { b, tape, fold: tiles ? null : crease({ b, tape }) };
+  }) };
+}
+function turnBack(dt) {
+  const { old, tiles, cards } = turning, u = (turning.t += dt) / (tiles ? .24 : .14);
+  if (u >= 1) {
+    turning = null;
+    spread();
+    posed();
+    reel(0, old);
+    return;
+  }
+  const berths = tiles && cards.map(({ b }, k) => berth(b, k));
+  cards.forEach(({ b, tape, fold }, k) => {
+    if (fold) {
+      fold(1 - u);
+      b.style.translate = `0 ${-5 * Math.sin(Math.PI * u)}px`;
+      b.querySelector(".rank").style.scale = Math.max(1 - 2 * u, 0);
+      return;
+    }
+    const open = Math.max(1 - 3 * u, 0), back = Math.max(1.5 * u - .5, 0), high = .5 * Math.sin(Math.PI * back);
+    b.style.clipPath = open ? `inset(-30px calc((100% - 4.4rem - 6px)*${1 - open} - ${30 * open}px) -30px -30px)` : "";
+    if (!open && !tape.isConnected) {
+      b.classList.add("tile");
+      b.append(tape);
+    }
+    plate(tape.style, berths[k], k, (1 - back) ** 1.9, high, .2 * high, 1);
+  });
+}
+function reel(steps, old) {
+  const list = [...$("cards").children], tiles = tiled(), weapon = g.weaponKind(0), any = n => Math.floor(Math.random() * n), ranks = list.map((_, k) => g.cardRank(k));
+  let wait = 0;
+  const stops = ranks.map((rank, k) => (tiles ? .6 : STOP) + APART * k + (wait += rank > 3 ? HOLD : 0));
+  dealing = { t: 0, tiles, old, steps, step: stride(steps), end: 0, cards: list.map((b, k) => {
+    const kind = g.cardKind(k), rank = ranks[k], rare = rank > 3, stop = stops[k], go = tiles ? stops[2] + .16 + .08 * k : stop, cells = Math.round(rare ? 13.2 * (stop - SLIP) : 15 * stop);
     let last = kind;
-    tape.className = "tape";
-    tape.innerHTML = `<i>${Array.from({ length: cells + 1 }, (_, i) => {
+    const tape = strip(Array.from({ length: cells + 1 }, (_, i) => {
       if (i) last = (last + 1 + any(ICON.length - 1)) % ICON.length;
-      return `<span style="--c:${TINT[i ? any(RANKS) : rank]}">${crest(i ? last : kind, weapon)}</span>`;
-    }).join("")}</i>`;
+      return old && i === cells ? slat(old[2 * k], old[2 * k + 1], weapon) : slat(i ? last : kind, i ? any(rare && i < 2 ? 2 : RANKS) : rank, weapon);
+    }));
     b.append(tape);
     b.classList.add("blank");
     b.classList.toggle("tile", tiles);
-    return { b, rank, stop, cells, tape, fold: null, hit: stop + (tiles ? FLIGHT : .14) + .02 * rank, near: 0, rise: 0, q: b.querySelector("q"), gain: b.querySelector(".gain"), had: g.statNow(kind), more: g.cardAmount(k), unit: UNIT[kind] };
+    return { b, rank, rare, stop, go, cells, tape, fold: null, hit: go + (tiles ? FLIGHT : .14) + .02 * rank, near: 0, rise: 0, q: b.querySelector("q"), gain: b.querySelector(".gain"), had: g.statNow(kind), more: g.cardAmount(k), unit: UNIT[kind] };
   }) };
   dealing.end = Math.max(...dealing.cards.map(c => c.hit));
   $("cards").classList.add("spin");
   ready = Infinity;
   spinReels(0);
 }
+function rolled({ cells, stop, rare }, t) {
+  const soft = dealing.old ? SOFT : 0, w = t < 2 * soft ? t * t / (4 * soft) : t - soft, end = stop - soft, slip = end - SLIP;
+  return w >= end ? 0 : !rare ? cells * (1 - w / end) ** 1.5 : w < slip ? 1 + (cells - 1) * (1 - w / slip) ** 1.7 - .31 * Math.max(w / slip - .55, 0) : .86 * (1 - ((w - slip) / SLIP) ** 2);
+}
 const leap = (v, rank) => { const long = .22 + .02 * rank, u = v / long; return u < 0 || u > 1.6 ? 0 : u < 1 ? 4 * u * (1 - u) : (u - 1) * (1.6 - u) * 2.5; };
 function spinReels(dt) {
   const d = dealing, { cards, tiles, steps, step } = d, was = d.t, t = d.t += dt, past = at => was < at && t >= at, berths = tiles && t < d.end && cards.map(({ b }, k) => berth(b, k));
+  const star = cards.find((c, k) => c.rare && t < c.stop && t > Math.max(c.stop - .7, k && cards[k - 1][tiles ? "stop" : "hit"] + .12));
+  $("cards").classList.toggle("hush", !!star);
   for (let n = 0; n < steps; n++) if (past(.1 + n * step)) pluck(Math.round(n * Math.min(12 / (steps - 1), 1)), .8);
   cards.forEach((c, k) => {
-    const left = t => c.cells * Math.max(1 - t / c.stop, 0) ** 1.5, high = (t - c.stop) / (c.hit - c.stop), v = t - c.hit, style = c.b.style;
+    const high = (t - c.stop) / (c.hit - c.stop), v = t - c.hit, style = c.b.style;
+    c.b.classList.toggle("star", c === star);
     if (t < c.stop) {
-      c.tape.firstChild.style.transform = `translateY(${-100 * left(t)}%)`;
-      if (Math.ceil(left(t)) !== Math.ceil(left(was)) && Math.ceil(left(t)) % 2) strike(RAP, .5, 1 + .05 * k + .6 * t / c.stop);
+      const left = rolled(c, t), line = Math.ceil(left);
+      c.tape.firstChild.style.transform = `translateY(${-100 * left}%)`;
+      if (line !== Math.ceil(rolled(c, was)) && line % 2) strike(RAP, .5, 1 + .05 * k + .6 * t / c.stop);
     }
     if (past(c.stop)) c.b.classList.remove("blank");
     if (tiles) {
       const open = 1 - (1 - v / UNROLL) ** 3;
       if (v < 0) glide(c, berths[k], k, t);
-      if (past(c.stop)) c.tape.firstChild.style.transform = "";
+      if (past(c.stop)) {
+        c.tape.firstChild.style.transform = "";
+        strike(THUMP, .6, 1.6 + .12 * k);
+        pluck(3 + 2 * k, .8);
+      }
       if (past(c.hit)) {
         c.b.classList.remove("tile");
         c.tape.remove();
@@ -2519,20 +2604,24 @@ function spinReels(dt) {
 function stopReels() {
   for (const { b, q, gain, had, more, unit, tape } of dealing.cards) {
     tape.remove();
-    b.classList.remove("blank", "tile");
+    b.classList.remove("blank", "tile", "star");
     b.style.clipPath = b.style.translate = b.style.scale = b.style.rotate = b.style.zIndex = gain.style.scale = "";
     q.textContent = amount(had + more, unit);
   }
-  $("cards").classList.remove("spin");
+  $("cards").classList.remove("spin", "hush");
   dealing = null;
 }
 function spread() {
   $("cards").replaceChildren(card(0), card(1), card(2));
   $("cards").dataset.hand = dealtNow();
 }
+function posed() {
+  for (const b of $("cards").children) b.getAnimations().find(a => a.animationName === "deal")?.finish();
+}
 function shuffle(now, fresh, steps = 0) {
+  if (!fresh && !calm.matches) return unfold();
   spread();
-  if (!fresh) for (const b of $("cards").children) b.getAnimations().find(a => a.animationName === "deal")?.finish();
+  if (!fresh) posed();
   ready = now + 350;
   if (!calm.matches) reel(steps);
 }
@@ -2700,6 +2789,11 @@ $("claim").onclick = () => g.claim();
 $("trove").addEventListener("pointerdown", e => { if (sealed && !e.button) seize(); });
 function cards(dt) {
   const open = !!g.choosing(), mine = g.picked(), now = performance.now(), list = $("cards").children;
+  if (turning && !open) {
+    turning = null;
+    $("cards").classList.remove("spin");
+    spread();
+  }
   if (open && $("pick").hidden) {
     drop();
     dealt = now;
@@ -2724,7 +2818,8 @@ function cards(dt) {
     landed = mine < 0;
     gift(list[Math.max(mine, 0)]);
   }
-  if (dealing) { if (open) spinReels(dt); else stopReels(); }
+  if (turning) turnBack(dt);
+  else if (dealing) { if (open) spinReels(dt); else stopReels(); }
   if (leaving && !landed && mine >= 0) {
     aim(list[mine]);
     if (now - leaving > 330) { landed = true; g.shine(0); if (calm.matches) g.shine(1); }
