@@ -509,7 +509,7 @@ claude-share button{width:100%}
 .reel.won .rank{opacity:1;animation:tag .3s cubic-bezier(.2,2,.4,1)}
 @keyframes tag{from{scale:0}}
 #reels.hush .reel:not(.star){filter:brightness(.45)}
-#reels.hush .glow:not(.star){opacity:.25;animation:none}
+#reels.hush .glow.won:not(.star){opacity:.25;animation:none}
 .reel{transition:filter .18s}
 .whose{--f:min(2.3rem,var(--w)*.3);position:absolute;left:calc(50% - var(--f)/2);bottom:calc(var(--f)*-.78);width:var(--f);height:var(--f);opacity:0}
 @media (max-height:460px){.whose{--f:calc(var(--w)*.22);left:auto;right:.15rem;bottom:58%}}
@@ -683,7 +683,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.379</span>
+<span id="build" class="o">v0.380</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -3109,6 +3109,7 @@ function settings() {
   behind = ["menu", "paused"].find(id => !$(id).hidden);
   steady(behind === "paused");
   if (behind) $(behind).hidden = true;
+  $("menu").classList.remove("soft");
   turnTo("options");
   $("settings").hidden = false;
   $("done").focus();
