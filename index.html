@@ -255,6 +255,9 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 :is(#grid,#prize) .face svg{width:78%;height:78%}
 #grid :is(.none,.shut){background:var(--deep)!important}
 :where(#grid) :is(.shut,.none){border-color:var(--dim)}
+:is(#grid,#prize) i,:is(#grid,#prize) i::after{position:absolute;inset:0}
+:is(#grid,#prize) i::before{content:"";position:absolute;inset:calc(1.5*var(--u));border-radius:calc(6*var(--u));background:#1111116b;box-shadow:0 0 calc(1.2*var(--u)) var(--u) #1111116b;clip-path:inset(calc(-4*var(--u)) calc(-4*var(--u)) calc(100%*(1 - var(--o)) + (3 - 6*var(--o))*var(--u)) calc(-4*var(--u)))}
+:is(#grid,#prize) i::after{content:"";border-radius:inherit;background:linear-gradient(#fff0 calc(100%*var(--o) + (3*var(--o) - 3.1)*var(--u)),#ffffffd9 calc(100%*var(--o) + (3*var(--o) - 1.5)*var(--u)),#fff0 calc(100%*var(--o) + (3*var(--o) + .1)*var(--u)))}
 #grid canvas,#prize canvas{inset:calc(50% - 125%);width:250%;height:250%}
 #unlocks>.arm{margin-inline:-.35rem}
 #unlocks:not(.fresh)>.arm{display:none}
@@ -690,7 +693,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.390</span>
+<span id="build" class="o">v0.391</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -1846,9 +1849,8 @@ const ARMS = [
   PERCH,
   KEG
 ];
-const VIKING = pair(WHITE, "13 28C4 28-1 18 1 5l6 2c0 7 3 11 10 12", "51 28c9 0 14-10 12-23l-6 2c0 7-3 11-10 12") + pair(["#ffc780", "#e0a562"], "13 24h19v40H13", "32 24h19v40H32") + poly("#1d1a18", "19 40h7v13h-7M38 40h7v13h-7") +
-  pair(GOLD, "11 32V21C11 10 19 5 32 5v27", "53 32V21C53 10 45 5 32 5v27");
-const LABRYS = pair(WOOD, "28 4h4v60h-4", "32 4h4v60h-4") + pair(STEEL, "32 13h-8L13 1Q-7 21 13 41l11-12h8", "32 13h8L51 1q20 20 0 40L40 29h-8") + pair(GOLD, "27 56h5v8h-5", "32 56h5v8h-5");
+const MUG = pair(["#ffc780", "#e0a562"], "10 4h22v56H10", "32 4h22v56H32") + poly("#1d1a18", "18 24h7v15h-7M39 24h7v15h-7");
+const SHAFT = `<g transform="rotate(45 32 32)">${fit(1.13, 32, 38.500, pair(WOOD, "29 14h3v44h-3", "32 14h3v44h-3") + pair(STEEL, "32 0L20 20l12-4", "32 0l12 20-12-4") + pair(WHITE, "29 38l-10 8v18l10-8", "35 38l10 8v18l-10-8"))}</g>`;
 const picture = p => `<svg viewBox="-3 -3 70 70" aria-hidden="true">${inked(p)}</svg>`, svg = k => picture(ICON[k]);
 const sketch = p => `<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const COPY = sketch('<path stroke="#fff" d="M6 7H14A2.500 2.500 0 0 1 16.500 9.500V21A2.500 2.500 0 0 1 14 23.500H6A2.500 2.500 0 0 1 3.500 21V9.500A2.500 2.500 0 0 1 6 7ZM9 7V5A2.500 2.500 0 0 1 11.500 2.500H19.500A2.500 2.500 0 0 1 22 5V16.500A2.500 2.500 0 0 1 19.500 19H16.500"/>');
@@ -1891,7 +1893,7 @@ const armed = k => Number.isInteger(k) && ARMS[k] ? k : 0;
 const worn = art => picture(art).replace("<svg", '<svg class="arm"'), emblem = k => worn(ARMS[k]);
 const bays = () => [...$("grid").children];
 $("grid").innerHTML = '<button><span class="face"></span><span></span></button>'.repeat(BAYS);
-[VIKING, LABRYS, TABS[1]].forEach((art, k) => $("kinds").children[k].insertAdjacentHTML("afterbegin", picture(art)));
+[MUG, SHAFT, TABS[1]].forEach((art, k) => $("kinds").children[k].insertAdjacentHTML("afterbegin", picture(art)));
 function behold() {
   seen |= +kept("seen");
   for (const kind of RELIC.keys()) if (g.wareHeld(kind) || g.camp() === 2 && [0, 1, 2].some(k => g.wareKind(k) === kind)) seen |= 1 << kind;
@@ -2069,34 +2071,9 @@ function padlock(pen, { x = 0, y = 0, size = 1, gold, lift = 0, open = 0, spin =
   }
   pen.restore();
 }
-function veil(pen, { rim, bend }, held) {
-  const top = rim - SIDE / 2, box = grow => [top - grow, top - grow, -2 * (top - grow), -2 * (top - grow), Math.max(bend + grow, 0)], cut = top - 1.5 + (3 - 2 * top) * (1 - held) ** 2;
-  pen.save();
-  pen.beginPath();
-  pen.rect(-SIDE, -SIDE, 2 * SIDE, SIDE + cut);
-  pen.clip();
-  for (let k = 5, under = 0; k >= 0; k--) {
-    const shade = .42 * smooth(0, 1, 1 - k / 6);
-    pen.globalAlpha = 1 - (1 - shade) / (1 - under);
-    slab(pen, ...box(k / 2 - 1.5), "#111");
-    under = shade;
-  }
-  pen.restore();
-  if (!held) return;
-  const edge = pen.createLinearGradient(0, cut - 1.6, 0, cut + 1.6);
-  [0, .85, 0].forEach((a, k) => edge.addColorStop(k / 2, `rgba(255,255,255,${a})`));
-  pen.save();
-  pen.beginPath();
-  pen.roundRect(...box(0));
-  pen.clip();
-  pen.fillStyle = edge;
-  pen.fillRect(-SIDE, cut - 1.6, 2 * SIDE, 3.2);
-  pen.restore();
-}
 const mingle = (from, to, t) => Object.fromEntries(Object.entries(to).map(([k, v]) => [k, (from[k] ?? +/wide|tall|size/.test(k)) * (1 - t) + v * t]));
 function strain(pen, now, frame, h, from) {
   const ramp = smooth(0, .08, h), amp = .6 * ramp + .8 * h, wave = -Math.sin(60 * (1 - h) + 25 * (1 - h * h)), u = Math.min(h / .14, 1), jolt = Math.sin(Math.PI * u) * (1 - u);
-  veil(pen, frame, h);
   const pose = mingle(from, { sway: .4 * ramp + 1.2 * h, x: amp * wave, y: 1.4 * jolt, spin: -.045 * amp / 1.4 * wave, lift: 1 - (1 - h) ** 2, hot: .5 * h, wide: 1 + .1 * jolt, tall: 1 - .12 * jolt, size: 1 }, smooth(0, .16, h));
   strand(pen, chains(now, frame, pose.sway));
   padlock(pen, { gold: true, ...pose });
@@ -2155,12 +2132,13 @@ function shatter(pen, { hook, half }, r, luck) {
   pen.globalAlpha = 1;
 }
 function fetter(at, gold, riddle) {
-  const [face, bolt] = at.querySelectorAll("span"), sheet = document.createElement("canvas"), pen = sheet.getContext("2d"), luck = Array.from({ length: 32 }, () => [Math.random(), Math.random(), Math.random()]);
+  const [face, bolt] = at.querySelectorAll("span"), sheet = document.createElement("canvas"), mask = document.createElement("i"), pen = sheet.getContext("2d"), luck = Array.from({ length: 32 }, () => [Math.random(), Math.random(), Math.random()]);
   let turn = 0, freed = false, begging = false, last = {};
-  bolt.replaceChildren(sheet);
-  const draw = paint => {
+  bolt.replaceChildren(mask, sheet);
+  const draw = (paint, held = 0) => {
     const style = getComputedStyle(at), side = parseFloat(style.width), rim = parseFloat(style.borderLeftWidth), bend = parseFloat(style.borderTopLeftRadius) - rim, unit = SIDE / side, hook = SIDE / 2 + .77 - (rim + bend * (1 - Math.SQRT1_2)) * unit;
     sheet.width = sheet.height = Math.round(SHEET * (side - 2 * rim) * devicePixelRatio);
+    mask.style = `--u:${1 / unit}px;--o:${(1 - held) ** 2};border-radius:${bend}px`;
     pen.translate(sheet.width / 2, sheet.height / 2);
     pen.scale(devicePixelRatio / unit, devicePixelRatio / unit);
     paint(performance.now() / 1000, { rim: rim * unit, bend: bend * unit, hook, half: 2 * Math.round(hook * Math.SQRT2 / 11) });
@@ -2169,12 +2147,12 @@ function fetter(at, gold, riddle) {
     const mine = ++turn, from = performance.now(), step = () => {
       const t = Math.min((performance.now() - from) / 1000, long);
       if (mine !== turn || !sheet.isConnected || !sheet.offsetWidth && long < Infinity) return;
-      if (sheet.offsetWidth) draw((now, frame) => paint(t, now, frame));
+      if (sheet.offsetWidth) draw((now, frame) => paint(t, now, frame), freed ? Math.min(t / STRAIN, 1) : 0);
       if (t < long) requestAnimationFrame(step); else end?.();
     };
     step();
   };
-  const rest = (sway = 0, pose = {}) => draw((now, frame) => { last = { sway, ...pose }; veil(pen, frame, 0); strand(pen, chains(now, frame, sway)); padlock(pen, { gold, riddle, ...pose, size: (pose.size ?? 1) * (riddle ? 1.4 : 1) }); });
+  const rest = (sway = 0, pose = {}) => draw((now, frame) => { last = { sway, ...pose }; strand(pen, chains(now, frame, sway)); padlock(pen, { gold, riddle, ...pose, size: (pose.size ?? 1) * (riddle ? 1.4 : 1) }); });
   const beg = () => {
     begging = true;
     if (calm.matches) { rest(0, { hot: .35 }); return; }
@@ -2198,7 +2176,7 @@ function fetter(at, gold, riddle) {
       begging = false;
       if (calm.matches) {
         audio.play(UNLOCK, g.level(UNLOCK));
-        sheet.remove();
+        bolt.replaceChildren();
         at.classList.remove("shut");
         then?.();
         return;
@@ -2208,7 +2186,7 @@ function fetter(at, gold, riddle) {
         if (t >= SNAP && at.classList.contains("shut")) { at.classList.remove("shut"); then?.(); }
         if (t < STRAIN) strain(pen, now, frame, t, from); else if (t < SNAP) brace(pen, now, frame, t - STRAIN); else shatter(pen, frame, t - SNAP, luck);
         face.style.scale = popped(t - SNAP);
-      }, () => { sheet.remove(); face.style.scale = ""; });
+      }, () => { bolt.replaceChildren(); face.style.scale = ""; });
     }
   };
 }
