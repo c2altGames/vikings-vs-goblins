@@ -683,7 +683,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.378</span>
+<span id="build" class="o">v0.379</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -2497,7 +2497,7 @@ function spread() {
 }
 function shuffle(now, fresh, steps = 0) {
   spread();
-  if (!fresh) for (const b of $("cards").children) b.style.animationDelay = "-.5s";
+  if (!fresh) for (const b of $("cards").children) b.getAnimations().find(a => a.animationName === "deal")?.finish();
   ready = now + 350;
   if (!calm.matches) reel(steps);
 }
