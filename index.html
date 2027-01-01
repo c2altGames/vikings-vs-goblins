@@ -244,6 +244,7 @@ h1 path:nth-child(3){transform-origin:0 5px;animation:blink 4s linear infinite}
 #kinds [aria-pressed=true]{color:#fff}
 #kinds svg:not(.key){flex:none;width:1.75rem;height:1.75rem}
 #kinds button>span{font-size:min(1em,(100cqw - 3.25rem)/var(--most));line-height:1.2}
+#kinds :where([aria-pressed=false]:not(.press)) svg:not(.key){opacity:.35}
 #grid [aria-pressed=true]{background:var(--go);color:#111}
 #grid button{aspect-ratio:1;min-height:0;padding:0;display:grid;place-items:center;border-width:calc(var(--cell)*.081);border-radius:calc(var(--cell)*.178);background:var(--pane);color:#fff;font-size:calc(var(--cell)*.4)}
 :is(#grid button,#prize>span)>span{grid-area:1/1;width:100%;height:100%;display:grid;place-items:center}
@@ -689,7 +690,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.388</span>
+<span id="build" class="o">v0.389</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -1845,6 +1846,10 @@ const ARMS = [
   PERCH,
   KEG
 ];
+const VIKING = pair(WHITE, "13 28C4 28-1 18 1 5l6 2c0 7 3 11 10 12", "51 28c9 0 14-10 12-23l-6 2c0 7-3 11-10 12") + pair(["#ffc780", "#e0a562"], "13 24h19v40H13", "32 24h19v40H32") + poly("#1d1a18", "19 39h7v13h-7M38 39h7v13h-7") +
+  pair(GOLD, "11 32V21C11 10 19 5 32 5v27", "53 32V21C53 10 45 5 32 5v27") + pair(["#8fe0ff", "#55b8f0"], "32 11l-7 8.500h7", "32 11l7 8.500h-7") + pair(["#3f8fd0", "#2f6fae"], "25 19.500l7 8.500v-8.500", "39 19.500L32 28v-8.500");
+const LABRYS = pair(WOOD, "27 30h5v34h-5", "32 30h5v34h-5") + pair(STEEL, "32 13L13 1Q-7 21 13 41l19-12", "32 13L51 1q20 20 0 40L32 29") + pair(GOLD, "32 1L16.500 21 32 41", "32 1l15.500 20L32 41") +
+  pair(["#8fe0ff", "#55b8f0"], "32 9.500L23 21h9", "32 9.500L41 21h-9") + pair(["#3f8fd0", "#2f6fae"], "23 21l9 11.500V21", "41 21l-9 11.500V21");
 const picture = p => `<svg viewBox="-3 -3 70 70" aria-hidden="true">${inked(p)}</svg>`, svg = k => picture(ICON[k]);
 const sketch = p => `<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const COPY = sketch('<path stroke="#fff" d="M6 7H14A2.500 2.500 0 0 1 16.500 9.500V21A2.500 2.500 0 0 1 14 23.500H6A2.500 2.500 0 0 1 3.500 21V9.500A2.500 2.500 0 0 1 6 7ZM9 7V5A2.500 2.500 0 0 1 11.500 2.500H19.500A2.500 2.500 0 0 1 22 5V16.500A2.500 2.500 0 0 1 19.500 19H16.500"/>');
@@ -1887,8 +1892,7 @@ const armed = k => Number.isInteger(k) && ARMS[k] ? k : 0;
 const worn = art => picture(art).replace("<svg", '<svg class="arm"'), emblem = k => worn(ARMS[k]);
 const bays = () => [...$("grid").children];
 $("grid").innerHTML = '<button><span class="face"></span><span></span></button>'.repeat(BAYS);
-["M10 7h44v50H10zM20 24h8v16h-8zM36 24h8v16h-8z", "M60.4 3.2L59.2 14.6L35 38.8L24.8 28.7L49 4.5zM15.9 26.1L37.6 47.8L32.5 52.8L10.8 31.2zM15.9 42.6L21 47.8L9.6 59.2L4.5 54z", "M32 15L57 39.500 32 64 7 39.500zM32 28L20.500 39.500 32 51 43.500 39.500zM32 0a8 8 0 0 1 8 8v4l-5 1V8a3 3 0 0 0-6 0v5l-5-1V8a8 8 0 0 1 8-8z"].forEach((art, k) =>
-  $("kinds").children[k].insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${art}"/></svg>`));
+[VIKING, LABRYS, TABS[1]].forEach((art, k) => $("kinds").children[k].insertAdjacentHTML("afterbegin", picture(art)));
 function behold() {
   seen |= +kept("seen");
   for (const kind of RELIC.keys()) if (g.wareHeld(kind) || g.camp() === 2 && [0, 1, 2].some(k => g.wareKind(k) === kind)) seen |= 1 << kind;
@@ -2084,7 +2088,7 @@ function veil(pen, { rim, bend }, held) {
   [0, .85, 0].forEach((a, k) => edge.addColorStop(k / 2, `rgba(255,255,255,${a})`));
   pen.save();
   pen.beginPath();
-  pen.roundRect(...box(2));
+  pen.roundRect(...box(0));
   pen.clip();
   pen.fillStyle = edge;
   pen.fillRect(-SIDE, cut - 1.6, 2 * SIDE, 3.2);
