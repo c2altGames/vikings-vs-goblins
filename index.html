@@ -694,7 +694,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.402</span>
+<span id="build" class="o">v0.403</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -987,7 +987,7 @@ let stick = null, spare = [], keys = {}, lesson = 0, shotsWere = 0;
 const APPLE_TOUCH = navigator.maxTouchPoints > 1 && navigator.vendor.includes("Apple");
 const view = (Type, at, n) => new Type(g.memory.buffer, at, n);
 
-const CLICK = 23, SLAM = 27, WIN = 30, OVER = 31, HOVER = 34, REVIVE = 17, BROOK = 35, NOPE = 39, DRUM = 41, DRONE = 45, HARP = 46, LETTER = 51, LOGO = 52, WHIFF = 53, FUSE = 56, DRIP = 58, PART = 59, CROWNED = 62, SWING = 68, CLATTER = 71, UNLOCK = 72, THUMP = 75, RISE = 77, RAP = 79, LAND = 84, LEGEND = 88, REVEL = 96, VOICES = 44, VOLUME = 1.5, EDGE = 2;
+const CLICK = 23, SLAM = 27, WIN = 30, OVER = 31, HOVER = 34, REVIVE = 17, BROOK = 35, NOPE = 39, DRUM = 41, DRONE = 45, HARP = 46, LETTER = 51, LOGO = 52, WHIFF = 53, FUSE = 56, DRIP = 58, PART = 59, CROWNED = 62, SWING = 68, CLATTER = 71, UNLOCK = 72, THUMP = 75, RISE = 77, RAP = 79, REEL = 82, LAND = 84, LEGEND = 88, REVEL = 96, VOICES = 44, VOLUME = 1.5, EDGE = 2;
 const compose = async (code, keep) => {
   const g = (await WebAssembly.instantiate(code, {})).instance.exports;
   const take = n => new Float32Array(g.memory.buffer, g.pcm(), n).slice();
@@ -2538,7 +2538,7 @@ function spinReels(dt) {
     if (t < c.stop) {
       const left = rolled(c, t), line = Math.ceil(left);
       c.tape.firstChild.style.transform = `translateY(${-100 * left}%)`;
-      if (line !== Math.ceil(rolled(c, was)) && line % 2) strike(RAP, .5, 1 + .05 * k + .6 * t / c.stop);
+      if (line !== Math.ceil(rolled(c, was)) && line % 2) strike(REEL, .4 + .5 * (t / c.stop) ** 2, .85 + .05 * k + .4 * t / c.stop);
     }
     if (past(c.stop)) c.b.classList.remove("blank");
     if (tiles) {
