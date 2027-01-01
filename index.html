@@ -444,6 +444,11 @@ claude-share button{width:100%}
 .card .tape{border-radius:6px;transition:none}
 .card .tape svg{display:block;width:auto;height:min(70%,10rem)}
 .card .rank{z-index:1}
+.card.tile{z-index:4;border-color:#0000;outline-color:#0000;background:none;transition:none}
+.spin .card.tile{box-shadow:none!important}
+.tile>:not(.tape){visibility:hidden}
+.tile .tape{z-index:4;inset:0 auto auto 0;box-sizing:border-box;border:3px solid var(--c);border-radius:10px;outline:2px solid #111;background:var(--pane);box-shadow:var(--drop);will-change:transform}
+.tile .tape svg{height:max(61.5%,3.4rem)}
 .spin .card{transform:none!important;filter:none!important;box-shadow:var(--drop)!important}
 .spin .card::after,.spin .a{display:none!important}
 .spin .art svg{transform:none!important;animation:none!important}
@@ -683,7 +688,7 @@ claude-share button{width:100%}
 <button id="bot" data-on="room"><span data-word="bot"></span></button>
 <button id="back" data-on="multi seek room code unlocks"><span data-word="back"></span></button>
 </div>
-<span id="build" class="o">v0.380</span>
+<span id="build" class="o">v0.381</span>
 </section>
 <section id="paused" class="panel" hidden>
 <div><p id="lost" class="o" hidden></p><p id="whose" class="o"></p><h2 id="pausedT" class="o"></h2></div>
@@ -2395,7 +2400,7 @@ function gift(like) {
   const s = .7, w = like.offsetWidth * s * .6 + 8, h = like.offsetHeight * s * .6 + 8, side = Math.abs(hx - mine) > 60 ? Math.sign(hx - mine) : like.offsetLeft + w > hx ? -1 : 1;
   flights.push({ el, glow: el, x: Math.min(Math.max(hx + side * (w + 16), w), innerWidth - w), y: Math.min(Math.max(hy - h - 60, h + 60), innerHeight - h), s, mate: 1, t: -.22, end() { g.shine(1); } });
 }
-const STOP = .46, APART = .27, FOLD = .12, TALLY = .42, stride = steps => Math.min(.058, .75 / steps);
+const STOP = .46, APART = .27, FOLD = .12, FLIGHT = .34, UNROLL = .16, TALLY = .42, stride = steps => Math.min(.058, .75 / steps);
 const notches = n => Math.min(Math.max(n, 5), 12), counted = (t, ticks) => t < 0 ? 0 : Math.min(Math.floor(ticks * (t / TALLY) ** (2 / 3)), ticks);
 function notch(el, now, ticks, top) {
   if (now < ticks) strike(RAP, .35, .9 + .055 * now);
@@ -2415,11 +2420,24 @@ function crease({ b, tape }) {
     pic.style.height = mix(h0, h1);
   };
 }
+function berth(b, k) {
+  const box = $("cards"), art = b.querySelector(".art"), w = Math.min((box.clientWidth - 24) / 3, 132);
+  return {
+    x0: box.offsetLeft + box.clientWidth / 2 + (k - 1) * (w + 12) - b.offsetLeft - 3, y0: box.offsetTop + box.clientHeight / 2 - b.offsetTop - 3, w0: w, h0: 1.3 * w,
+    x1: art.offsetLeft + art.offsetWidth / 2, y1: b.clientHeight / 2, w1: art.offsetWidth + 6, h1: b.offsetHeight
+  };
+}
+function glide({ tape, rank, stop, hit }, { x0, y0, w0, h0, x1, y1, w1, h1 }, k, t) {
+  const u = Math.max(t - stop, 0) / (hit - stop), rise = 1 - (1 - Math.min(u / .45, 1)) ** 2, fall = Math.max((u - .45) / .55, 0) ** 1.9, mix = (a, b) => a + (b - a) * fall, w = mix(w0, w1), h = mix(h0, h1), high = rise * (1 - fall), swell = (.2 + .05 * rank) * high;
+  tape.style.width = w + "px";
+  tape.style.height = h + "px";
+  tape.style.transform = `translate(${mix(x0, x1) + (1 - k) * w * swell / 2 - w / 2}px,${mix(y0, y1) - 14 * high - h / 2}px) scale(${springy(t / .2) * (1 + swell)}) rotate(${(k - 1 || .6) * 5 * Math.sin(Math.PI * fall) - 3 * high}deg)`;
+}
 let dealing = null;
 function reel(steps) {
-  const list = [...$("cards").children], weapon = g.weaponKind(0), any = n => Math.floor(Math.random() * n);
-  dealing = { t: 0, steps, step: stride(steps), end: 0, cards: list.map((b, k) => {
-    const kind = g.cardKind(k), rank = g.cardRank(k), stop = STOP + APART * k, tape = document.createElement("span"), cells = Math.round(15 * stop);
+  const list = [...$("cards").children], tiles = getComputedStyle($("cards")).flexDirection === "column", weapon = g.weaponKind(0), any = n => Math.floor(Math.random() * n);
+  dealing = { t: 0, tiles, steps, step: stride(steps), end: 0, cards: list.map((b, k) => {
+    const kind = g.cardKind(k), rank = g.cardRank(k), stop = (tiles ? .6 : STOP) + APART * k, tape = document.createElement("span"), cells = Math.round(15 * stop);
     let last = kind;
     tape.className = "tape";
     tape.innerHTML = `<i>${Array.from({ length: cells + 1 }, (_, i) => {
@@ -2428,7 +2446,8 @@ function reel(steps) {
     }).join("")}</i>`;
     b.append(tape);
     b.classList.add("blank");
-    return { b, rank, stop, cells, tape, fold: null, hit: stop + .14 + .02 * rank, near: 0, rise: 0, q: b.querySelector("q"), gain: b.querySelector(".gain"), had: g.statNow(kind), more: g.cardAmount(k), unit: UNIT[kind] };
+    b.classList.toggle("tile", tiles);
+    return { b, rank, stop, cells, tape, fold: null, hit: stop + (tiles ? FLIGHT : .14) + .02 * rank, near: 0, rise: 0, q: b.querySelector("q"), gain: b.querySelector(".gain"), had: g.statNow(kind), more: g.cardAmount(k), unit: UNIT[kind] };
   }) };
   dealing.end = Math.max(...dealing.cards.map(c => c.hit));
   $("cards").classList.add("spin");
@@ -2437,7 +2456,7 @@ function reel(steps) {
 }
 const leap = (v, rank) => { const long = .22 + .02 * rank, u = v / long; return u < 0 || u > 1.6 ? 0 : u < 1 ? 4 * u * (1 - u) : (u - 1) * (1.6 - u) * 2.5; };
 function spinReels(dt) {
-  const d = dealing, { cards, steps, step } = d, was = d.t, t = d.t += dt, past = at => was < at && t >= at;
+  const d = dealing, { cards, tiles, steps, step } = d, was = d.t, t = d.t += dt, past = at => was < at && t >= at, berths = tiles && t < d.end && cards.map(({ b }, k) => berth(b, k));
   for (let n = 0; n < steps; n++) if (past(.1 + n * step)) pluck(Math.round(n * Math.min(12 / (steps - 1), 1)), .8);
   cards.forEach((c, k) => {
     const left = t => c.cells * Math.max(1 - t / c.stop, 0) ** 1.5, high = (t - c.stop) / (c.hit - c.stop), v = t - c.hit, style = c.b.style;
@@ -2445,20 +2464,30 @@ function spinReels(dt) {
       c.tape.firstChild.style.transform = `translateY(${-100 * left(t)}%)`;
       if (Math.ceil(left(t)) !== Math.ceil(left(was)) && Math.ceil(left(t)) % 2) strike(RAP, .5, 1 + .05 * k + .6 * t / c.stop);
     }
-    if (past(c.stop)) {
+    if (past(c.stop)) c.b.classList.remove("blank");
+    if (tiles) {
+      const open = 1 - (1 - v / UNROLL) ** 3;
+      if (v < 0) glide(c, berths[k], k, t);
+      if (past(c.stop)) c.tape.firstChild.style.transform = "";
+      if (past(c.hit)) {
+        c.b.classList.remove("tile");
+        c.tape.remove();
+      }
+      style.clipPath = v >= 0 && v < UNROLL ? `inset(-30px calc((100% - 4.4rem - 6px)*${1 - open} - ${30 * open}px) -30px -30px)` : "";
+    }
+    else if (past(c.stop)) {
       c.fold = crease(c);
-      c.b.classList.remove("blank");
       const { left, right, top, width, height } = c.b.getBoundingClientRect(), lean = (2 + c.rank) * Math.PI / 180, [cs, sn] = [Math.cos(lean) / 2, Math.sin(lean) / 2];
       c.near = Math.min(.08 + .09 * c.rank, (width / 2 + Math.min(left, innerWidth - right)) / (width * cs + height * sn) - 1, Math.max((height / 2 + top - 22) / (height * cs + width * sn) - 1, 0));
       c.rise = Math.min(12 + 9 * c.rank, Math.max(height / 2 + top - 16 - (height * cs + width * sn) * (1 + c.near), 6));
     }
-    if (t >= c.stop && t < c.stop + FOLD) c.fold((t - c.stop) / FOLD); else if (t >= c.stop) c.tape.remove();
-    const up = high > 0 && high < 1 ? high < .6 ? Math.sin(Math.PI / 1.2 * high) : 1 - ((high - .6) / .4) ** 2 : 0, dip = v >= 0 ? (.05 + .022 * c.rank) * Math.exp(-11 * v) * Math.cos(33 * v) : 0;
+    if (c.fold && t < c.stop + FOLD) c.fold((t - c.stop) / FOLD); else if (c.fold) c.tape.remove();
+    const up = !tiles && high > 0 && high < 1 ? high < .6 ? Math.sin(Math.PI / 1.2 * high) : 1 - ((high - .6) / .4) ** 2 : 0, dip = v >= 0 ? (.05 + .022 * c.rank) * Math.exp(-11 * v) * Math.cos(33 * v) : 0;
     const bump = cards.reduce((sum, o) => sum + (o === c ? 0 : leap(t - o.hit, o.rank) * (3 + 3.2 * o.rank) / Math.abs(cards.indexOf(o) - k)), 0);
     style.translate = `0 ${-up * c.rise - bump}px`;
     style.scale = `${1 + up * c.near + .6 * dip} ${1 + up * c.near - dip}`;
     style.rotate = `${-up * (2 + c.rank) + bump * .12 * (k - 1 || .5)}deg`;
-    style.zIndex = up ? 3 : "";
+    style.zIndex = t >= c.stop && v < 0 ? 5 : "";
     c.gain.style.scale = up ? .5 + .5 * high : "";
     if (past(c.hit)) {
       strike(THUMP, .8 + .1 * c.rank, 1.35 - .08 * k);
@@ -2484,8 +2513,8 @@ function spinReels(dt) {
 function stopReels() {
   for (const { b, q, gain, had, more, unit, tape } of dealing.cards) {
     tape.remove();
-    b.classList.remove("blank");
-    b.style.translate = b.style.scale = b.style.rotate = b.style.zIndex = gain.style.scale = "";
+    b.classList.remove("blank", "tile");
+    b.style.clipPath = b.style.translate = b.style.scale = b.style.rotate = b.style.zIndex = gain.style.scale = "";
     q.textContent = amount(had + more, unit);
   }
   $("cards").classList.remove("spin");
